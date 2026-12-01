@@ -22,7 +22,13 @@ func _build() -> void:
 		#var text := "%s x%d  (+%d %s, %d tier)" % [item.display_name, inventory.count_of(item), item.heal_amount, item.heals.capitalize(), item.tier_cost]
 		var text := "%s x%d" % [item.display_name, inventory.count_of(item)]
 		if item.usable:
-			text += "  (+%d %s, %d tier)" % [item.heal_amount, item.heals.capitalize(), item.tier_cost]
+			if item.forces_worst_for > 0.0:
+				var worst : String = Stats.STATUS_TIERS[StringName(item.heals)][Stats.WORST_TIER]
+				text += "  (+%d %s, %s for %ds, then hangover)" % [item.heal_amount, item.heals.capitalize(), worst, int(item.forces_worst_for)]
+			elif item.usable:
+				text += "  (+%d %s, %d tier)" % [item.heal_amount, item.heals.capitalize(), item.tier_cost]
+			
+		
 		var label := _add_drag_label(row, text, item)
 		label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		var use := Button.new()

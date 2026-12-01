@@ -33,6 +33,9 @@ const WORST_TIER : int = 4
 ## The orb grid raises the max. The Resource's rest station refills it.
 @export var tolerance_max : Dictionary = {} ## "intelligence" -> 2
 var tolerance_left : Dictionary = {}         ## How much buffer is left right now
+## Draughts in effect: resource -> its timer, and the tier it falls to when the draught wears off
+var _forced_timers : Dictionary = {}
+var _forced_return : Dictionary = {}
 
 @export var vitality: = 1 :
 	set(value):
@@ -105,7 +108,31 @@ func raise(resource: StringName) -> bool:
 	emit_changed()
 	return true
 
+## A draught pushes this Resource to its worst tier on purpose for a while.
+## Tolerance doesn't soak it. When it wears off the status lands one tier worse than before (hangover).
+func force_worst(resource: StringName, seconds: float) -> void:
+	var key := String(resource)
+	_forced_return[key] = mini(status_tier(resource) + 1, WORST_TIER)
+	set(key + "_tier", WORST_TIER)
+	# false = the timer stops while the game is paused
+	var timer := (Engine.get_main_loop() as SceneTree).create_timer(seconds, false)
+	_forced_timers[key] = timer
+	emit_changed()
+	await timer.timeout
+	if _forced_timers.get(key) != timer:
+		return # he rested while it was active, so this timer no longer counts
+	_forced_timers.erase(key)
+	set(key + "_tier", _forced_return[key])
+	_forced_return.erase(key)
+	emit_changed()
 
+func is_forced(resource: StringName) -> bool:
+	return _forced_timers.has(String(resource))
+
+func forced_time_left(resource: StringName) -> float:
+	var timer : SceneTreeTimer = _forced_timers.get(String(resource))
+	return timer.time_left if timer else 0.0
+	
 func get_tolerance_max(resource: StringName) -> int:
 	return tolerance_max.get(String(resource), 0)
 
@@ -145,6 +172,8 @@ func worsen_status(resource: StringName, tiers: int) -> void:
 func reset_status(resource: StringName) -> void:
 	set(String(resource) + "_tier", 0)
 	tolerance_left[String(resource)] = get_tolerance_max(resource)
+	_forced_timers.erase(String(resource))
+	_forced_return.erase(String(resource))
 	emit_changed()
 
 ## Pays a Resource cost. Returns false (and spends nothing) if there isn't enough.

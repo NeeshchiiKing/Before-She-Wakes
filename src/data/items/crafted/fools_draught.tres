@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemDefinition" load_steps=5 format=3 uid="uid://h185n0ujqmpd"]
+
+[ext_resource type="Texture2D" uid="uid://c1jd2awh76otx" path="res://assets/art/world/items/base_items/alcohol.png" id="1_56v4e"]
+[ext_resource type="Script" uid="uid://ds1wsjhavgit8" path="res://src/scripts/core/resources/items/item_definition.gd" id="1_143ay"]
+[ext_resource type="Resource" uid="uid://fbupvg8y0ytj" path="res://src/data/items/base/water/empty_bottle.tres" id="2_l803e"]
+[ext_resource type="Texture2D" uid="uid://bl66o8moj5mdo" path="res://assets/art/world/items/world_items/alcohol.png" id="4_6i8qg"]
+
+[resource]
+script = ExtResource("1_143ay")
+display_name = "Fools Draught"
+short_name = "Fool"
+icon = ExtResource("1_56v4e")
+world_sprite = ExtResource("4_6i8qg")
+kind = "crafted"
+heals = "intelligence"
+heal_amount = 5
+tier_cost = 0
+leaves_behind = ExtResource("2_l803e")
+forces_worst_for = 30.0
+metadata/_custom_type_script = "uid://ds1wsjhavgit8"

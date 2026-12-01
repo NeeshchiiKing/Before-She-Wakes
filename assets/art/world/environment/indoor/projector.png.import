@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://0w5y5k0f630k"
-path="res://.godot/imported/Large_Grass.png-d87e6bd29410c6173ed662912155febc.ctex"
+uid="uid://c8ojprqlykqal"
+path="res://.godot/imported/projector.png-0054e11d6a782c93b5ab9d1c698d3c79.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/world/environment/Large_Grass.png"
-dest_files=["res://.godot/imported/Large_Grass.png-d87e6bd29410c6173ed662912155febc.ctex"]
+source_file="res://assets/art/world/environment/indoor/projector.png"
+dest_files=["res://.godot/imported/projector.png-0054e11d6a782c93b5ab9d1c698d3c79.ctex"]
 
 [params]
 

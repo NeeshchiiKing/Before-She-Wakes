@@ -256,8 +256,8 @@ func activate(cell: Vector2i, stats: Stats, attributes: Attributes) -> bool:
 	active[cell] = true
 	if node.key in RESOURCE_KEYS:
 		_apply_resource(node, stats)
-		if node.key in TOLERANCE_KEYS:
-			stats.add_tolerance(StringName(TOLERANCE_KEYS[node.key]), node.amount)
+	if node.key in TOLERANCE_KEYS:
+		stats.add_tolerance(StringName(TOLERANCE_KEYS[node.key]), node.amount)
 	emit_changed()
 	return true
 

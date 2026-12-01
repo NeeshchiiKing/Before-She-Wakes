@@ -1,0 +1,23 @@
+[gd_scene load_steps=5 format=3 uid="uid://vlcrtclciwoj"]
+
+[ext_resource type="PackedScene" uid="uid://dyeqsmsgfk2gl" path="res://src/scenes/furniture/rest_station.tscn" id="1_8qxmm"]
+[ext_resource type="Texture2D" uid="uid://b3gjmgeh6e2qt" path="res://assets/art/world/environment/indoor/Long_Bench.png" id="2_y52te"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f0sgg"]
+size = Vector2(56, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_my2xc"]
+size = Vector2(48, 34)
+
+[node name="RestStation" instance=ExtResource("1_8qxmm")]
+restores = "intelligence"
+
+[node name="Sprite2D" parent="." index="0"]
+texture = ExtResource("2_y52te")
+
+[node name="CollisionShape2D" parent="." index="1"]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_f0sgg")
+
+[node name="CollisionShape2D" parent="InteractArea" index="0"]
+shape = SubResource("RectangleShape2D_my2xc")

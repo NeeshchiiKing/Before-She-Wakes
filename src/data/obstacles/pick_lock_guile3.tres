@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="ObstacleSolution" load_steps=2 format=3 uid="uid://cttbq6gelnfkx"]
+
+[ext_resource type="Script" uid="uid://bdcis46s0tbbq" path="res://src/scripts/core/resources/obstacles/obstacles_solution.gd" id="1_sgyov"]
+
+[resource]
+script = ExtResource("1_sgyov")
+metadata/_custom_type_script = "uid://bdcis46s0tbbq"

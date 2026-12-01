@@ -19,3 +19,7 @@ class_name ItemDefinition extends Resource
 @export var usable : bool = true
 ## What's left after using this (a Bottle of Water leaves an Empty Bottle)
 @export var leaves_behind : ItemDefinition
+
+@export_group("Draught")
+## Seconds this forces its Resource to the worst tier on purpose (Fool's Draught). 0 = normal item.
+@export var forces_worst_for : float = 0.0

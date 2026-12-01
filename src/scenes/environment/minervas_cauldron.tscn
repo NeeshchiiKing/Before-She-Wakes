@@ -5,7 +5,7 @@
 [ext_resource type="Resource" uid="uid://fbupvg8y0ytj" path="res://src/data/items/base/water/empty_bottle.tres" id="3_q13th"]
 [ext_resource type="Resource" uid="uid://db76hjikbd6kc" path="res://src/data/items/base/herb/minevas_elixir.tres" id="4_ya361"]
 [ext_resource type="Resource" uid="uid://xjgibvkbwybn" path="res://dialogue/pinetop/cauldron.dialogue" id="5_ya361"]
-[ext_resource type="Texture2D" uid="uid://doqqg44pjusym" path="res://assets/art/world/items/environment/indoor/Culdron.png" id="6_ya361"]
+[ext_resource type="Texture2D" uid="uid://doqqg44pjusym" path="res://assets/art/world/environment/indoor/Culdron.png" id="6_ya361"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2k3ke"]
 size = Vector2(27, 17)

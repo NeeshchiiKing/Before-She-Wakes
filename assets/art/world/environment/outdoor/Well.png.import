@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cpv70mlnjqexo"
-path="res://.godot/imported/Well.png-d660721b5abb8a6dd4b2706b6ffa0e0b.ctex"
+path="res://.godot/imported/Well.png-4731c9ca538fb3f1823d08971c93f43c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/world/environment/Well.png"
-dest_files=["res://.godot/imported/Well.png-d660721b5abb8a6dd4b2706b6ffa0e0b.ctex"]
+source_file="res://assets/art/world/environment/outdoor/Well.png"
+dest_files=["res://.godot/imported/Well.png-4731c9ca538fb3f1823d08971c93f43c.ctex"]
 
 [params]
 

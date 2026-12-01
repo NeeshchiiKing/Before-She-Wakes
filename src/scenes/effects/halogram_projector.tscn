@@ -1,8 +1,8 @@
 [gd_scene load_steps=4 format=3 uid="uid://dw5idlebs2ujg"]
 
 [ext_resource type="Script" uid="uid://cgcyqc5ucek4d" path="res://src/scenes/effects/halogram_projectoir.gd" id="1_cd8rk"]
-[ext_resource type="Texture2D" uid="uid://c8ojprqlykqal" path="res://assets/art/world/environment/projector.png" id="1_m3xa0"]
-[ext_resource type="Texture2D" uid="uid://7hfusuip0rit" path="res://assets/art/world/environment/Bush.png" id="2_cd8rk"]
+[ext_resource type="Texture2D" uid="uid://c8ojprqlykqal" path="res://assets/art/world/environment/indoor/projector.png" id="1_m3xa0"]
+[ext_resource type="Texture2D" uid="uid://7hfusuip0rit" path="res://assets/art/world/environment/outdoor/Bush.png" id="2_cd8rk"]
 
 [node name="HalogramProjector" type="Node2D"]
 script = ExtResource("1_cd8rk")

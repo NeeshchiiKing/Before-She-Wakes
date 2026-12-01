@@ -59,7 +59,10 @@ func use(item: ItemDefinition, stats: Stats) -> bool:
 		return false
 	var maximum : int = stats.get("max_" + item.heals)
 	stats.set(item.heals, mini(stats.get(item.heals) + item.heal_amount, maximum))
-	stats.worsen_status(item.heals, item.tier_cost)
+	if item.forces_worst_for > 0.0:
+		stats.force_worst(item.heals, item.forces_worst_for) # Tolerance never soaks a draught
+	else:
+		stats.worsen_status(item.heals, item.tier_cost)
 	remove(item)
 	if item.leaves_behind != null:
 		add(item.leaves_behind) # bottles always come back, even into a full bag

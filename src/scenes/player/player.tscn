@@ -1,4 +1,4 @@
-[gd_scene load_steps=159 format=3 uid="uid://dnjkaew63j15w"]
+[gd_scene load_steps=160 format=3 uid="uid://dnjkaew63j15w"]
 
 [ext_resource type="Texture2D" uid="uid://xrp1nhbl6fxt" path="res://assets/art/characters/player/64_Player_Game.png" id="1_8afob"]
 [ext_resource type="Script" uid="uid://bmeiguh5ibq4l" path="res://src/scripts/gameplay/player/player.gd" id="1_dovo2"]
@@ -25,6 +25,7 @@
 [ext_resource type="Resource" uid="uid://dxwxk1y67klh8" path="res://src/data/weapons/gear/skull_sword.tres" id="16_31ek5"]
 [ext_resource type="Resource" uid="uid://ueqyjicu522c" path="res://src/data/equipment/blue_shorts.tres" id="17_xuyuq"]
 [ext_resource type="Script" uid="uid://cvw1ixxjquwl8" path="res://src/scripts/core/resources/equipment/equipment.gd" id="18_pyeyo"]
+[ext_resource type="Resource" uid="uid://h185n0ujqmpd" path="res://src/data/items/crafted/fools_draught.tres" id="18_q6e5w"]
 [ext_resource type="Resource" uid="uid://utab68n0kiet" path="res://src/data/equipment/tattered_shoes.tres" id="19_87sxd"]
 [ext_resource type="Resource" uid="uid://bj0ki04cyfrgi" path="res://src/data/equipment/throwing/throwing_rock.tres" id="20_5eyvc"]
 [ext_resource type="Script" uid="uid://tri5jvvee8wc" path="res://src/scripts/core/resources/currency/currency_definition.gd" id="22_87sxd"]
@@ -103,7 +104,7 @@ metadata/_custom_type_script = "uid://71gqms0btw5g"
 script = ExtResource("10_ashbf")
 bag_name = "Pockets"
 bag_capacity = 4
-starting_items = Array[ExtResource("11_ld08d")]([null, null])
+starting_items = Array[ExtResource("11_ld08d")]([ExtResource("18_q6e5w"), null])
 starting_gear = Array[ExtResource("11_6ofwp")]([ExtResource("16_31ek5")])
 metadata/_custom_type_script = "uid://b4ii6p5ma3fmr"
 

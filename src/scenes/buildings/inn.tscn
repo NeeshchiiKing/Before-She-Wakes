@@ -11,9 +11,9 @@
 [ext_resource type="PackedScene" uid="uid://hbt6l3dkgeo5" path="res://src/scenes/buildings/interior_wall.tscn" id="9_md3dy"]
 [ext_resource type="Texture2D" uid="uid://cft1p6ddebsg1" path="res://assets/art/world/buildings/wall_v/Beige.png" id="10_v5wjo"]
 [ext_resource type="Texture2D" uid="uid://07duyp4d7u6u" path="res://assets/art/world/buildings/wall_h/Beige.png" id="11_g32xi"]
-[ext_resource type="Texture2D" uid="uid://cmxrjtkdmmyc" path="res://assets/art/world/Clean.png" id="12_g32xi"]
+[ext_resource type="Texture2D" uid="uid://cmxrjtkdmmyc" path="res://assets/art/world/environment/indoor/Clean.png" id="12_g32xi"]
 [ext_resource type="Shader" uid="uid://c6wr54a0n60m8" path="res://src/scenes/npc/pinetop/hologram.gdshader" id="14_bt8xh"]
-[ext_resource type="Texture2D" uid="uid://gdg5cc2me6iy" path="res://assets/art/world/short_bar.png" id="14_jss3i"]
+[ext_resource type="Texture2D" uid="uid://gdg5cc2me6iy" path="res://assets/art/world/environment/indoor/short_bar.png" id="14_jss3i"]
 [ext_resource type="PackedScene" uid="uid://dw5idlebs2ujg" path="res://src/scenes/effects/halogram_projector.tscn" id="14_w8l14"]
 [ext_resource type="PackedScene" uid="uid://bf7njwf8v6ppr" path="res://src/scenes/npc/pinetop/kira.tscn" id="15_jss3i"]
 

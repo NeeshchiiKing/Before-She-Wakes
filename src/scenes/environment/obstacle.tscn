@@ -1,0 +1,22 @@
+[gd_scene load_steps=2 format=3 uid="uid://dmgraqelucfwy"]
+
+[ext_resource type="Script" uid="uid://tamrfs51sui" path="res://src/scripts/gameplay/environment/obstacle.gd" id="1_hvgag"]
+
+[node name="Obstacle" type="Node2D"]
+script = ExtResource("1_hvgag")
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Blocker" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Blocker"]
+
+[node name="InteractArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="PromptLabel" type="Label" parent="."]
+z_index = 10
+z_as_relative = false
+offset_right = 40.0
+offset_bottom = 23.0

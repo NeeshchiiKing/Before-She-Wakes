@@ -58,7 +58,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mqvbm"]
-size = Vector2(46, 29)
+size = Vector2(46, 42)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_u8hr1"]
 radius = 24.0
@@ -73,7 +73,7 @@ dialogue = ExtResource("10_3d3fo")
 sprite_frames = SubResource("SpriteFrames_8gmvo")
 
 [node name="CollisionShape2D" parent="." index="1"]
-position = Vector2(4, 4.5)
+position = Vector2(4, -2)
 shape = SubResource("RectangleShape2D_mqvbm")
 
 [node name="CollisionShape2D" parent="InteractArea" index="0"]

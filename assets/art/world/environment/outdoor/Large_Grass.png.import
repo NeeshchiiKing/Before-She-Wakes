@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b0is7kh5ne0gx"
-path="res://.godot/imported/beehive.png-b74e076abb07ce3b8c47a8390b7a208d.ctex"
+uid="uid://0w5y5k0f630k"
+path="res://.godot/imported/Large_Grass.png-cbb46bf7799cc28b8409e20620eecc80.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/world/items/environment/outdoor/beehive.png"
-dest_files=["res://.godot/imported/beehive.png-b74e076abb07ce3b8c47a8390b7a208d.ctex"]
+source_file="res://assets/art/world/environment/outdoor/Large_Grass.png"
+dest_files=["res://.godot/imported/Large_Grass.png-cbb46bf7799cc28b8409e20620eecc80.ctex"]
 
 [params]
 
