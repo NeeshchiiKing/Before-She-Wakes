@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://ceqngkbnkt5lk"
+path="res://.godot/imported/tick.dialogue-bd8c150a4278e7340a5d1e93594a74eb.tres"
+
+[deps]
+
+source_file="res://dialogue/pinetop/tick.dialogue"
+dest_files=["res://.godot/imported/tick.dialogue-bd8c150a4278e7340a5d1e93594a74eb.tres"]
+
+[params]
+
+defaults=true

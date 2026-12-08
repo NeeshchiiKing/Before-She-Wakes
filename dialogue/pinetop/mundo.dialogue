@@ -1,0 +1,24 @@
+~ start
+Mundo: Halt! Who goes there![wait=0.4] ...Oh. Hi, Dad.
+Mundo: Chant put me on the East road today. Real guard duty![wait=0.3] He said "keep those eyes open."
+Mundo: Which I've been doing...[wait=0.4] Mostly.
+=> talk
+
+~ talk
+- Seen anything out there?
+	Mundo: Not much.[wait=0.3] But Chaunt said he saw a monster!
+	Mundo: Whatever it is, if it comes this way, I'm ready. 
+	Mundo: A paladin never abandons his post!
+	=> talk
+- Where's your sister?
+	Mundo: Faith left before sunrise. I did see her talk to Puck.
+	=> talk
+- How's training?
+	Mundo: Chant says my shield arm is getting stronger.
+	Mundo: Gorek says I still hit like a squirrel.
+	Mundo: I don't think squirrels hit very hard. 
+	Mundo: ... Do you think I'm getting stronger, Dad?
+	=> talk
+- Be careful, Mundo.
+	Mundo: You too, Dad.
+	=> END

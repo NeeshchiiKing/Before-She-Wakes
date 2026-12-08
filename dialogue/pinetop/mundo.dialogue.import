@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://dnw0ssctbqahg"
+path="res://.godot/imported/mundo.dialogue-2e9a6a9452589f6399ee26cda798f547.tres"
+
+[deps]
+
+source_file="res://dialogue/pinetop/mundo.dialogue"
+dest_files=["res://.godot/imported/mundo.dialogue-2e9a6a9452589f6399ee26cda798f547.tres"]
+
+[params]
+
+defaults=true

@@ -15,23 +15,28 @@ Saberhagen The Warlock: Meow.
 	=> END
 ~ riddle
 Saberhagen The Warlock: Dogs guard. Cats watch... and judge. (Saberhagen snickers)
+Saberhagen The Warlock: Tell me, warrior. Which would you rather be?
 - Dogs
-	Saberhagen The Warlock: Minerva keeps me on a tight leash, but for how long?
+	Saberhagen The Warlock: Loyal. Obedient. Always waiting for someone to throw a bone. 
+	Saberhagen The Warlock: Minerva keeps me on a rather short leash, but even the strongest bindings grow old.
 	Saberhagen The Warlock: You should kill me, warrior, while you have the chance.
 	=> riddle
 - Cats
-	Saberhagen The Warlock: Sometimes, warrior, I feel you have forgotten me. Here I wait until I am freed of my curse.
-	Saberhagen The Warlock: Do not worry. I will not forget the kindness you have shown me.
-	Saberhagen The Warlock: I also will not kill you. I will keep you as my pet.
+	Saberhagen The Warlock: Ahhh.[wait=0.4] A creature of independance. I knew there was hope for you.
+	Saberhagen The Warlock: Sometimes I wonder if you've forgotten me, warrior. Here I sit, waiting until I am free of this wretched curse.
+	Saberhagen The Warlock: But I remember you. I will not forget the kindness you have shown me.
+	Saberhagen The Warlock: Perhaps I'll spare your life. keep you as my pet, naturally.
 	=> riddle
 - Judge
-	Saberhagen The Warlock: I sit on Minervas windowsill all day and judge every soul that passes.
-	Saberhagen The Warlock: The tracker who is brave only when the sun is up. The wild one who pines for an old woman. The light that I will capture.
+	Saberhagen The Warlock: I do love a [wait=0.1] captive [wait=0.1] audience.
+	Saberhagen The Warlock: I sit on Minervas windowsill and watch the world go by.
+	Saberhagen The Warlock: The tracker who finds courage beneath the sun. The wild one who pines for an old woman. And the light that I will capture, [wait=0.1] someday.
 	Saberhagen The Warlock: How is your wife, Warrior?
 	Saberhagen The Warlock: Still flickering in that box, waiting for a savior?
 	Saberhagen The Warlock: I could help you. I raised her body once. Kept it... very well preserved. (He purrs.)
-	Saberhagen The Warlock: I am sure she would...[wait=0.8] [shake rate=25 level=10][color=#E98B83]DIE FOR A BODY!![/color][/shake]
+	Saberhagen The Warlock: I am quite certain she would...[wait=0.8] [shake rate=25 level=10][color=#E98B83]DIE FOR A BODY!![/color][/shake]
 	=> END
 - Leave.
+	Saberhagen The Warlock: Do give my regards to your wife.
 	=> END
 => END

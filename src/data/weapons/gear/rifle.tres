@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EquipmentDefinition" load_steps=4 format=3 uid="uid://c2ae7igrn7je2"]
+
+[ext_resource type="Script" uid="uid://djob8g4cogp0f" path="res://src/scripts/core/resources/equipment/equipment_definition.gd" id="1_ax8o3"]
+[ext_resource type="Texture2D" uid="uid://fdl1tnv8yxs3" path="res://assets/art/world/items/gun/Rifle.png" id="1_yu3k6"]
+[ext_resource type="Resource" uid="uid://dbp61eh40myr2" path="res://src/data/weapons/combat/rifle.tres" id="3_mtcns"]
+
+[resource]
+script = ExtResource("1_ax8o3")
+display_name = "Tocks Rifle"
+icon = ExtResource("1_yu3k6")
+slot_type = "main_hand"
+weapon_data = ExtResource("3_mtcns")
+metadata/_custom_type_script = "uid://djob8g4cogp0f"

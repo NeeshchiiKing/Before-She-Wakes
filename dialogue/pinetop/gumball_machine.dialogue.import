@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://b55fred8g43yx"
+path="res://.godot/imported/gumball_machine.dialogue-137c2a33de4a20a0ee936771af6c0a96.tres"
+
+[deps]
+
+source_file="res://dialogue/pinetop/gumball_machine.dialogue"
+dest_files=["res://.godot/imported/gumball_machine.dialogue-137c2a33de4a20a0ee936771af6c0a96.tres"]
+
+[params]
+
+defaults=true

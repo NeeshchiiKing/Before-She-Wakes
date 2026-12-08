@@ -2,5 +2,5 @@
 
 [ext_resource type="Script" uid="uid://bnsag0x0xekja" path="res://src/scripts/gameplay/levels/player_spawn.gd" id="1_3wrpa"]
 
-[node name="player_spawn" type="Marker2D"]
+[node name="PlayerSpawn" type="Marker2D"]
 script = ExtResource("1_3wrpa")

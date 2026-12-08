@@ -1,0 +1,20 @@
+~ start
+A dusty old capsule machine.[wait=0.3] Something inside the glass dome is glowing.
+The coin slot has been welded shut.[wait=0.3] Someone carved a new slot,[wait=0.2] shaped like a [color=#E8C66A]Rune[/color].
+=> menu
+
+~ menu
+- Insert {{price_text()}}
+	=> spin
+- Walk away.
+	=> END
+
+~ spin
+if spin()
+	Clunk...[wait=0.3] clunk...[wait=0.3] clunk.[wait=0.5] A capsule rolls into the tray.
+	{{prize_text()}}
+elif bag_was_full()
+	The capsule is stuck in the chute.[wait=0.3] (Your bag is full.)
+else
+	The slot won't take it.[wait=0.3] (Needs {{price_text()}}.)
+=> menu

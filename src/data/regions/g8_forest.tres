@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="RegionDefinition" load_steps=3 format=3 uid="uid://bb26mhx8s2fmn"]
+
+[ext_resource type="Script" uid="uid://bxnkvhbhkvkej" path="res://src/scripts/core/resources/enemies/EnemyDefinition.gd" id="1_mnitr"]
+[ext_resource type="Script" uid="uid://la0mthos77cl" path="res://src/scripts/core/resources/world/region_definition.gd" id="2_6okes"]
+
+[resource]
+script = ExtResource("2_6okes")
+grid_pos = Vector2i(6, 7)
+region_name = "Forest"
+npcs = null
+metadata/_custom_type_script = "uid://la0mthos77cl"

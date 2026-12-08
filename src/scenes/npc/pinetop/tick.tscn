@@ -1,0 +1,52 @@
+[gd_scene load_steps=8 format=3 uid="uid://bry1s2upen4xs"]
+
+[ext_resource type="PackedScene" uid="uid://c77uusy8yhabd" path="res://src/scenes/npc/pinetop/npc_base.tscn" id="1_vlwia"]
+[ext_resource type="Texture2D" uid="uid://bvxmsax73doub" path="res://assets/art/characters/npc/Little_Girl.png" id="2_gv4sg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g6ybi"]
+atlas = ExtResource("2_gv4sg")
+region = Rect2(0, 0, 31, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y0tlx"]
+atlas = ExtResource("2_gv4sg")
+region = Rect2(31, 0, 31, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4stck"]
+animations = [{
+"frames": [{
+"duration": 5.0,
+"texture": SubResource("AtlasTexture_g6ybi")
+}, {
+"duration": 5.0,
+"texture": SubResource("AtlasTexture_y0tlx")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t4tl8"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hfow3"]
+radius = 17.0
+
+[node name="Npc Base" instance=ExtResource("1_vlwia")]
+
+[node name="AnimatedSprite2D" parent="." index="0"]
+sprite_frames = SubResource("SpriteFrames_4stck")
+frame_progress = 0.9563844
+
+[node name="CollisionShape2D" parent="." index="1"]
+position = Vector2(4, 9)
+shape = SubResource("RectangleShape2D_t4tl8")
+
+[node name="CollisionShape2D" parent="InteractArea" index="0"]
+position = Vector2(3, 16)
+shape = SubResource("CircleShape2D_hfow3")
+
+[node name="Prompt" parent="." index="3"]
+offset_left = -17.0
+offset_top = -51.0
+offset_right = 27.0
+offset_bottom = -28.0
+text = "Tick"

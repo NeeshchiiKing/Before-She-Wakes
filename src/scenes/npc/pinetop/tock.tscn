@@ -1,0 +1,52 @@
+[gd_scene load_steps=8 format=3 uid="uid://dpmjma8x0foo1"]
+
+[ext_resource type="PackedScene" uid="uid://c77uusy8yhabd" path="res://src/scenes/npc/pinetop/npc_base.tscn" id="1_i0sy0"]
+[ext_resource type="Texture2D" uid="uid://b8wift34lk010" path="res://assets/art/characters/npc/2. Druid.png" id="2_v6c8h"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_moa3e"]
+atlas = ExtResource("2_v6c8h")
+region = Rect2(0, 0, 28, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o3yl2"]
+atlas = ExtResource("2_v6c8h")
+region = Rect2(28, 0, 28, 60)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_k8nia"]
+animations = [{
+"frames": [{
+"duration": 20.0,
+"texture": SubResource("AtlasTexture_moa3e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o3yl2")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i0sy0"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_v6c8h"]
+radius = 23.021729
+
+[node name="Npc Base" instance=ExtResource("1_i0sy0")]
+
+[node name="AnimatedSprite2D" parent="." index="0"]
+sprite_frames = SubResource("SpriteFrames_k8nia")
+frame_progress = 0.66885906
+
+[node name="CollisionShape2D" parent="." index="1"]
+position = Vector2(3, 19)
+shape = SubResource("RectangleShape2D_i0sy0")
+
+[node name="CollisionShape2D" parent="InteractArea" index="0"]
+position = Vector2(2, 21)
+shape = SubResource("CircleShape2D_v6c8h")
+
+[node name="Prompt" parent="." index="3"]
+offset_left = -24.0
+offset_top = -53.0
+offset_right = 36.0
+offset_bottom = -30.0
+text = "Old Tock"

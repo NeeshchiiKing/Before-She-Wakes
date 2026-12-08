@@ -1,0 +1,76 @@
+[gd_scene load_steps=12 format=3 uid="uid://c632axesx88a4"]
+
+[ext_resource type="Script" uid="uid://6pcblee86g4v" path="res://world_level.gd" id="1_mcghg"]
+[ext_resource type="PackedScene" uid="uid://daud4mdxxst8s" path="res://src/scenes/systems/player_spawn.tscn" id="2_4lgy3"]
+[ext_resource type="PackedScene" uid="uid://c0etdxlpy7n5n" path="res://src/scenes/enemies/crow_enemy.tscn" id="2_hctkl"]
+[ext_resource type="PackedScene" uid="uid://chgy8s6ntggq1" path="res://src/scenes/levels/level_transition.tscn" id="2_r0sxc"]
+[ext_resource type="PackedScene" uid="uid://xlnt288qv7ow" path="res://src/scenes/systems/player_camera.tscn" id="3_osn4i"]
+[ext_resource type="Texture2D" uid="uid://bylmlor2qslp5" path="res://assets/art/world/background/Forest_Floor.png" id="4_idy8g"]
+[ext_resource type="Texture2D" uid="uid://dw5nijwo2361o" path="res://assets/art/world/background/Tree_Border.png" id="5_4lgy3"]
+[ext_resource type="Texture2D" uid="uid://18exx2idainq" path="res://assets/art/world/background/Vert_Mid_Open_Tree_Border.png" id="6_osn4i"]
+[ext_resource type="Texture2D" uid="uid://dh074wcn0l4n8" path="res://assets/art/world/background/Vert_Top_Open_Tree_Border.png" id="7_gbxvc"]
+[ext_resource type="Texture2D" uid="uid://co0d4nkvtl2jk" path="res://assets/art/world/background/Hori_Mid_Open_Tree_Border.png" id="8_0qwbe"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r0sxc"]
+size = Vector2(40, 158)
+
+[node name="ForestE8" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_mcghg")
+grid_pos = Vector2i(4, 7)
+
+[node name="Player" type="Node2D" parent="."]
+
+[node name="PlayerSpawn" parent="Player" instance=ExtResource("2_4lgy3")]
+position = Vector2(1199, 643)
+entry_id = &"east edge"
+
+[node name="PlayerCamera" parent="Player" instance=ExtResource("3_osn4i")]
+enabled = true
+
+[node name="Background" type="Node2D" parent="."]
+
+[node name="TextureRect" type="TextureRect" parent="Background"]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("4_idy8g")
+
+[node name="TreeBorder2" type="Sprite2D" parent="Background"]
+position = Vector2(640, 1440)
+texture = ExtResource("5_4lgy3")
+
+[node name="VertMidOpenTreeBorder" type="Sprite2D" parent="Background"]
+position = Vector2(1440, 640)
+texture = ExtResource("6_osn4i")
+
+[node name="VertTopOpenTreeBorder" type="Sprite2D" parent="Background"]
+position = Vector2(-161, 640)
+texture = ExtResource("7_gbxvc")
+
+[node name="HoriMidOpenTreeBorder" type="Sprite2D" parent="Background"]
+position = Vector2(640, -160)
+texture = ExtResource("8_0qwbe")
+
+[node name="Tilemaps" type="Node2D" parent="."]
+
+[node name="LevelObjects" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="CrowEnemy" parent="LevelObjects" instance=ExtResource("2_hctkl")]
+position = Vector2(607, 653)
+
+[node name="CrowEnemy2" parent="LevelObjects" instance=ExtResource("2_hctkl")]
+position = Vector2(1052, 1093)
+
+[node name="Transitions" type="Node2D" parent="."]
+
+[node name="LevelTransition" parent="Transitions" instance=ExtResource("2_r0sxc")]
+position = Vector2(1256, 657)
+destination_level_uid = "uid://c7ta2yrs1skiv"
+destination_entry = &"west"
+
+[node name="CollisionShape2D" parent="Transitions/LevelTransition" index="0"]
+position = Vector2(3, -9)
+shape = SubResource("RectangleShape2D_r0sxc")
+
+[editable path="Transitions/LevelTransition"]

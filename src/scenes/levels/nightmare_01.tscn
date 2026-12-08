@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://btml7cwdvbuej" path="res://src/scripts/gameplay/levels/nightmare_level.gd" id="1_m7c0y"]
 [ext_resource type="PackedScene" uid="uid://xlnt288qv7ow" path="res://src/scenes/systems/player_camera.tscn" id="2_3ev63"]
-[ext_resource type="PackedScene" uid="uid://daud4mdxxst8s" path="res://src/scenes/levels/player_spawn.tscn" id="3_rjcyd"]
+[ext_resource type="PackedScene" uid="uid://daud4mdxxst8s" path="res://src/scenes/systems/player_spawn.tscn" id="3_rjcyd"]
 [ext_resource type="Script" uid="uid://cbrcq5cxulfbt" path="res://src/scripts/gameplay/lighting/flicker_light.gd" id="4_6k2e2"]
 [ext_resource type="PackedScene" uid="uid://i0mxi3gyyg4c" path="res://src/scenes/props/burning_debris.tscn" id="4_ktl86"]
 [ext_resource type="Texture2D" uid="uid://dl0yi7han41b" path="res://assets/art/world/background/Nightmare.png" id="6_6s51k"]

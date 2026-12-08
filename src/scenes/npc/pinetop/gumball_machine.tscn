@@ -1,0 +1,51 @@
+[gd_scene load_steps=9 format=3 uid="uid://bkrqxl10p36bj"]
+
+[ext_resource type="PackedScene" uid="uid://c77uusy8yhabd" path="res://src/scenes/npc/pinetop/npc_base.tscn" id="1_tpgjm"]
+[ext_resource type="Script" uid="uid://dgyxl0fgmg6l1" path="res://src/scripts/gameplay/npc/gumball_machine.gd" id="2_y5la5"]
+[ext_resource type="Texture2D" uid="uid://docvvixfhcc13" path="res://assets/art/world/structures/ball_machine.png" id="3_8p28a"]
+[ext_resource type="Script" uid="uid://c058yosqyob7s" path="res://src/scripts/core/resources/items/gumball_prize.gd" id="3_y5la5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_whlxj"]
+atlas = ExtResource("3_8p28a")
+region = Rect2(0, 0, 48, 72)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_voo7n"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_whlxj")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tpgjm"]
+size = Vector2(34, 23)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_tpgjm"]
+radius = 21.0
+
+[node name="Npc Base" instance=ExtResource("1_tpgjm")]
+script = ExtResource("2_y5la5")
+currency = null
+price = 1
+prizes = Array[ExtResource("3_y5la5")]([])
+
+[node name="AnimatedSprite2D" parent="." index="0"]
+sprite_frames = SubResource("SpriteFrames_voo7n")
+
+[node name="CollisionShape2D" parent="." index="1"]
+position = Vector2(4, 16.5)
+shape = SubResource("RectangleShape2D_tpgjm")
+
+[node name="CollisionShape2D" parent="InteractArea" index="0"]
+position = Vector2(5, 22)
+shape = SubResource("CircleShape2D_tpgjm")
+
+[node name="Prompt" parent="." index="3"]
+offset_left = -63.0
+offset_top = -62.0
+offset_right = 73.0
+offset_bottom = -39.0
+text = "Gumball Machine"

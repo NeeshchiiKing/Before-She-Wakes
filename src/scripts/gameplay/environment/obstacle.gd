@@ -2,9 +2,11 @@ class_name Obstacle extends Node2D
 ## Something in the way: a locked door, a lever, a boulder, a guard dog...
 ## Each Solution names an Attribute and the level it needs. Press E to choose one.
 ## Put any art under Visual (Sprite2D, AnimatedSprite2D, or an AnimationPlayer); it's found automatically.
-## Blocker (optional) is removed once solved.
+## Blocker (optional) is removed once solved. Up to 4 Solutions per obstacle.
 
 signal solved(solution: ObstacleSolution)
+
+const CHOICES : DialogueResource = preload("res://dialogue/pinetop/obstacle.dialogue")
 
 @export var title : String = "Locked Door" ## Prompt text and first line of the choice box
 @export var solutions : Array[ObstacleSolution] = []
@@ -23,7 +25,6 @@ var _player : Player = null
 var _busy : bool = false
 var _is_solved : bool = false
 var _animator : Node = null
-var _dialogue : DialogueResource = null
 
 func _ready() -> void:
 	prompt.hide()
@@ -33,7 +34,8 @@ func _ready() -> void:
 		return
 	if solutions.is_empty():
 		push_warning("%s: add at least one Solution in the Inspector" % name)
-	_dialogue = DialogueManager.create_resource_from_text(_build_dialogue_text())
+	elif solutions.size() > 4:
+		push_warning("%s: only the first 4 Solutions are shown" % name)
 	interact_area.body_entered.connect(_on_body_entered)
 	interact_area.body_exited.connect(_on_body_exited)
 
@@ -55,13 +57,21 @@ func _on_body_exited(body: Node2D) -> void:
 		_player = null
 		prompt.hide()
 
-# --- Called from the choice box ---
+# --- Called from obstacle.dialogue ---
 
+func has_solution(index: int) -> bool:
+	return index < solutions.size() and solutions[index] != null
+
+## Safe for empty slots: the choice box builds every option's text before hiding unused ones
 func option_text(index: int) -> String:
+	if not has_solution(index):
+		return ""
 	var s := solutions[index]
 	return "%s  (%s %d)" % [s.action_name, s.attribute.capitalize(), s.level]
 
 func can_use(index: int) -> bool:
+	if not has_solution(index):
+		return false
 	var s := solutions[index]
 	return _player != null and _player.attributes.get(s.attribute) >= s.level
 
@@ -73,6 +83,8 @@ func try_solve(index: int) -> bool:
 	return true
 
 func fail_text(index: int) -> String:
+	if not has_solution(index):
+		return ""
 	var s := solutions[index]
 	if s.fail_text != "":
 		return s.fail_text
@@ -80,21 +92,11 @@ func fail_text(index: int) -> String:
 
 # --- Internals ---
 
-## Every option is shown, even ones the player can't do yet, so they learn what to level up
-func _build_dialogue_text() -> String:
-	var text := "~ start\n%s\n" % title
-	for i in solutions.size():
-		text += "- {{option_text(%d)}}\n" % i
-		text += "\tif try_solve(%d)\n\t\t=> END\n" % i
-		text += "\t{{fail_text(%d)}}\n\t=> END\n" % i
-	text += "- Leave\n\t=> END\n"
-	return text
-
 func _open_choices(player: Player) -> void:
 	_busy = true
 	prompt.hide()
 	player.in_dialogue = true
-	var balloon := DialogueManager.show_dialogue_balloon(_dialogue, "start", [self])
+	var balloon := DialogueManager.show_dialogue_balloon(CHOICES, "start", [self])
 	await DialogueManager.dialogue_ended
 	if is_instance_valid(balloon):
 		balloon.queue_free()

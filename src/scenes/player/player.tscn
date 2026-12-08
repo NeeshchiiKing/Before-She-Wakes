@@ -51,6 +51,8 @@ metadata/_custom_type_script = "uid://mp3eiwlfsv0y"
 
 [sub_resource type="Resource" id="Resource_mc3vd"]
 script = ExtResource("3_6ap8y")
+guile = 5
+power = 5
 metadata/_custom_type_script = "uid://ehq68vmtts01"
 
 [sub_resource type="Resource" id="Resource_7vxwc"]
@@ -121,7 +123,7 @@ metadata/_custom_type_script = "uid://cvw1ixxjquwl8"
 script = ExtResource("14_xgv0w")
 paper = 25
 gold = 2
-runes = 1
+runes = 5
 currency_types = Array[ExtResource("22_87sxd")]([ExtResource("23_5eyvc"), ExtResource("24_auaqc"), ExtResource("25_fkpjo")])
 metadata/_custom_type_script = "uid://dhliqoj7aigd6"
 

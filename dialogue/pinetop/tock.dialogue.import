@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://deskxscismuwj"
+path="res://.godot/imported/tock.dialogue-e22ea44cbc99c5c8b957d0a243d8d045.tres"
+
+[deps]
+
+source_file="res://dialogue/pinetop/tock.dialogue"
+dest_files=["res://.godot/imported/tock.dialogue-e22ea44cbc99c5c8b957d0a243d8d045.tres"]
+
+[params]
+
+defaults=true

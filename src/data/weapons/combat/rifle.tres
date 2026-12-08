@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=3 format=3 uid="uid://dbp61eh40myr2"]
+
+[ext_resource type="Script" uid="uid://ksele114qyee" path="res://src/scripts/gameplay/combat/attack_step.gd" id="1_beaqf"]
+[ext_resource type="Script" uid="uid://j2nm2pdnv7gt" path="res://src/scripts/core/resources/items/WeaponData.gd" id="2_amfhh"]
+
+[resource]
+script = ExtResource("2_amfhh")
+base_name = "Rifle"
+category = 2
+use_cost_resource = 2
+use_cost_amount = 2.0
+accuracy_type = 1
+two_handed = true
+required_attribute = 5
+metadata/_custom_type_script = "uid://j2nm2pdnv7gt"

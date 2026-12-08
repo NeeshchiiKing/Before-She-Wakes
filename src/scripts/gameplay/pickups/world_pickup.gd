@@ -15,8 +15,22 @@ class_name WorldPickup extends Area2D
 	set(value):
 		gear = value
 		_update_sprite()
+		
+@export var orbs : int = 0: ## Orb grid orbs. Use instead of item / currency / gear
+	set(value):
+		orbs = value
+		_update_sprite()
+		
+@export var orb_sprite : Texture2D: ## The orb picture lying on the ground
+	set(value):
+		orb_sprite = value
+		_update_sprite()
 @export var amount : int = 1
 @export var requires_press : bool = true ## Off = picked up just by walking over it
+## Story flag set when this is picked up, e.g. robbed_tock. Several pickups can share one.
+@export var sets_flag : StringName = &""
+## Unique name so it stays gone after it's picked up, e.g. tock_rifle. Empty = respawns on reload.
+@export var pickup_id : StringName = &""
 
 @onready var sprite : Sprite2D = $Sprite2D
 @onready var prompt : Label = $PromptLabel
@@ -27,7 +41,9 @@ var _player_in_range : Player = null
 func _ready() -> void:
 	_update_sprite()
 	if Engine.is_editor_hint():
-		return # only show the icon in the editor, don't run pickup logic
+		if pickup_id != &"" and Story.is_set(StringName("picked_" + pickup_id)):
+			queue_free()
+			return
 	prompt.hide()
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
@@ -51,6 +67,8 @@ func _update_sprite() -> void:
 		texture = currency.world_sprite if currency.world_sprite != null else currency.icon
 	elif gear != null:
 		texture = gear.icon
+	elif orbs > 0:
+		texture = orb_sprite
 	sprite.texture = texture
 
 
@@ -59,18 +77,20 @@ func _display_name() -> String:
 		return item.display_name
 	if gear != null:
 		return gear.display_name
+	if orbs > 0:
+		return "Glowing Orb" if orbs == 1 else "%d Glowing Orbs" % orbs
 	return currency.display_name
-
+	
 
 func _on_body_entered(body: Node2D) -> void:
 	if body is not Player:
 		return
-	if item == null and currency == null and gear == null:
+	if item == null and currency == null and gear == null and orbs <= 0:
 		return
 	var player := body as Player
 	if requires_press:
 		_player_in_range = player
-		if gear != null:
+		if gear != null or orbs > 0:
 			prompt.text = "E: %s" % _display_name()
 		else:
 			prompt.text = "E: %s x%d" % [_display_name(), amount]
@@ -86,12 +106,19 @@ func _on_body_exited(body: Node2D) -> void:
 
 
 func _try_pick_up(player: Player) -> void:
+	if orbs > 0:
+		player.orb_grid.gain_orbs(orbs) # orbs go straight to the grid, never the bag
+		_mark_taken()
+		queue_free()
+		return
 	if currency != null:
 		player.wallet.add(StringName(currency.id), amount) # money never fills the bag
+		_mark_taken()
 		queue_free()
 		return
 	if gear != null:
 		player.pick_up_gear(gear)
+		_mark_taken()
 		queue_free()
 		return
 	if not player.inventory.can_add(item):
@@ -99,7 +126,16 @@ func _try_pick_up(player: Player) -> void:
 		prompt.show()
 		return
 	player.inventory.add(item, amount)
+	_mark_taken()
 	queue_free()
+
+## Remembers this was taken, and sets its story flag
+func _mark_taken() -> void:
+	if sets_flag != &"":
+		Story.set_flag(sets_flag)
+	if pickup_id != &"":
+		Story.set_flag(StringName("picked_" + pickup_id))
+		
 
 
 ## Thrown things fall from where they stopped down to where they rest on the ground

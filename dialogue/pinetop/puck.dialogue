@@ -1,18 +1,19 @@
 ~ start
 if not Story.is_set("puck_toll_story")
 	=> first_meet
-Puck The Merchant: Coren![wait=0.2] Business is slow,[wait=0.3] but the road is never quiet.
+Puck The Merchant: Coren![wait=0.2] Business has been quite, [wait=0.3] but the roads have been anything but.
+Puck The Merchant: Dangerous world. Fortunately, danger tends to make people spend money.
 => menu
 
 ~ first_meet
 if Story.set_flag("puck_toll_story")
-	Puck The Merchant: Coren! I made it through the woods in one piece![wait=0.3] Barely.
-	Puck The Merchant: On my way here, a goblin sprang up out of nowhere and demanded a toll.[wait=0.3] Five Gold to pass.
-	Puck The Merchant: I paid it, and he let me through. Just like that.
-	Puck The Merchant: I was relieved.[wait=0.3] Most goblins I've met would've taken everything I own.
+	Puck The Merchant: Coren! I made it through the woods in one piece!
+	Puck The Merchant: A goblin stopped me along the road. Had a little toll booth and everything!
+	Puck The Merchant: Five Gold to pass. No haggling, no threats. Just business.
+	Puck The Merchant: I paid him.[wait=0.3] Most Goblins I've met would've taken everything I own.
 	Puck The Merchant: This one's just trying to make a living.[wait=0.3] I can respect that.
-	Puck The Merchant: Strange thing, though...[wait=0.5] the woods were quiet. Not a single bird singing.
-	Puck The Merchant: Probably nothing.[wait=0.3] Anyway!
+	Puck The Merchant: Strange thing, though...[wait=0.5] the woods were quiet. [wait=0.3] Anyway!
+	Puck The Merchant: You're here, I'm here and I've got things to sell!
 => menu
 
 ~ menu
@@ -20,15 +21,16 @@ Puck The Merchant: What can I do for you?
 - What are you selling?
 	=> shop
 - Heard any rumors?
-	Puck The Merchant: Folk out east whisper about ruins...[wait=0.3] with machines still humming inside.
-	Puck The Merchant: Your girl Faith asked me the same thing, you know.
+	Puck The Merchant: Folks whispering about the old runes out east. [wait=0.3] Actually Your daughter came by asking about machines.
+	Puck The Merchant: Faith, was it? Sharp girl. I told her more with less.
+	Puck The Merchant: I would never put a child in danger or give her false hope.
 	=> END
 - Goodbye.
-	Puck The Merchant: Safe travels, friend.
+	Puck The Merchant: Until next time, friend.
 	=> END
 
 ~ shop
-Puck The Merchant: Take a look. Everything's priced fair...mostly[wait=0.6]. 
+Puck The Merchant: Take a look. Everything's fairly priced. My conscience insists on it. [wait=0.3] My conscience and I don't always agree, mind you. 
 - {{get_listing(0)}} [if not is_sold_out(0)]
 	if buy(0)
 		Puck The Merchant: Pleasure doing business, friend.
@@ -37,10 +39,10 @@ Puck The Merchant: Take a look. Everything's priced fair...mostly[wait=0.6].
 	=> END
 - {{get_listing(1)}} [if not is_sold_out(1)]
 	if buy(1)
-		Puck The Merchant: Pleasure doing business, friend.
+		Puck The Merchant: Pleasure doing business with you, Coren.
 	else
-		Puck The Merchant: You're short on {{get_currency_name(1)}}.
+		Puck The Merchant: Not quite enough {{get_currency_name(1)}}.
 	=> END
 - Never mind.
-	Puck The Merchant: Suit yourself.
+	Puck The Merchant: That's alright. Come check in from time to time. I always get new merchandise.
 	=> END

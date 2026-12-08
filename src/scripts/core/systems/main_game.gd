@@ -25,6 +25,8 @@ const FADE_IN_TIME  : float = 0.6
 @export var debug_skip_intro : bool = false ## Editor only: start in Pinetop with the Inn tutorial already done
 
 var _transitioning : bool = false
+var _pending_entry : StringName = &""
+var _current_spawn : PlayerSpawn = null
 
 
 var player : Player = null
@@ -86,10 +88,11 @@ func quit_game() -> void:
 	
 ## Loads a level scene that must extend BaseLevel
 ## Loads a level scene that must extend BaseLevel (fades out, loads, fades in)
-func load_level(level_scene : String) -> void:
+func load_level(level_scene : String, entry : StringName = &"") -> void:
+	_pending_entry = entry
 	# Make sure this is called during idle time
 	_transition_to.call_deferred(level_scene)
-
+	
 func _transition_to(level_scene : String) -> void:
 	if _transitioning:
 		return
@@ -173,8 +176,8 @@ func _apply_level_rules() -> void:
 	hud_root.visible = not _current_level.story_lockout
 	
 	player.set_bleeding(_current_level.player_bleed_spot)
-	player.face(_current_level.spawn_facing)
-	
+	player.face(_current_spawn.facing if _current_spawn != null else _current_level.spawn_facing)
+		
 	
 ## Instantiates the player and adds it to the entity layer
 func _init_player() -> void:
@@ -224,8 +227,13 @@ func _place_player_at_level_spawn() -> void:
 		push_error("Cannot place player into level because level is null")
 		return
 
-	player.global_position = _current_level.get_default_player_spawn()
-
+	_current_spawn = _current_level.find_spawn(_pending_entry)
+	if _current_spawn != null:
+		player.global_position = _current_spawn.global_position
+	else:
+		player.global_position = _current_level.get_default_player_spawn()
+	_pending_entry = &""
+	
 ## Attaches player to the current camera as the target
 func _setup_level_camera() -> void:
 	if player == null or _current_level == null:

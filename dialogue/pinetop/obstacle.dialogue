@@ -1,0 +1,36 @@
+~ start
+{{title}}
+- {{option_text(0)}} [if has_solution(0)]
+	=> try_0
+- {{option_text(1)}} [if has_solution(1)]
+	=> try_1
+- {{option_text(2)}} [if has_solution(2)]
+	=> try_2
+- {{option_text(3)}} [if has_solution(3)]
+	=> try_3
+- Leave
+	=> END
+
+~ try_0
+if try_solve(0)
+	=> END
+{{fail_text(0)}}
+=> END
+
+~ try_1
+if try_solve(1)
+	=> END
+{{fail_text(1)}}
+=> END
+
+~ try_2
+if try_solve(2)
+	=> END
+{{fail_text(2)}}
+=> END
+
+~ try_3
+if try_solve(3)
+	=> END
+{{fail_text(3)}}
+=> END

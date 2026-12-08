@@ -1,0 +1,44 @@
+[gd_scene load_steps=7 format=3 uid="uid://blvxppq0pghjq"]
+
+[ext_resource type="PackedScene" uid="uid://c77uusy8yhabd" path="res://src/scenes/npc/pinetop/npc_base.tscn" id="1_3astr"]
+[ext_resource type="Texture2D" uid="uid://cwmg6230qwsi8" path="res://assets/art/characters/npc/Mundo.png" id="2_5fatw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xs7d3"]
+atlas = ExtResource("2_5fatw")
+region = Rect2(0, 0, 42, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_t8ntc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xs7d3")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ue4uo"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g6irt"]
+radius = 25.019993
+
+[node name="Npc Base" instance=ExtResource("1_3astr")]
+
+[node name="AnimatedSprite2D" parent="." index="0"]
+sprite_frames = SubResource("SpriteFrames_t8ntc")
+
+[node name="CollisionShape2D" parent="." index="1"]
+position = Vector2(8, 5)
+shape = SubResource("RectangleShape2D_ue4uo")
+
+[node name="CollisionShape2D" parent="InteractArea" index="0"]
+position = Vector2(9, 15)
+shape = SubResource("CircleShape2D_g6irt")
+
+[node name="Prompt" parent="." index="3"]
+offset_left = -14.0
+offset_top = -50.0
+offset_right = 30.0
+offset_bottom = -27.0
+text = "Mundo"

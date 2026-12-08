@@ -2,7 +2,7 @@
 class_name BaseLevel extends Node2D
 # Abstract class for levels
 
-signal signal_level_transition(scene_uid: String)
+signal signal_level_transition(scene_uid: String, entry: StringName)
 
 @export_group("Lighting")
 @export var player_light_on     : bool = false ## Light around Coren (dark levels)
@@ -37,9 +37,9 @@ func on_level_loaded(_player : Player) -> void:
 	
 	
 	
-func _on_transition_requested(scene_uid: String) -> void:
-	signal_level_transition.emit(scene_uid)
-
+func _on_transition_requested(scene_uid: String, entry: StringName) -> void:
+	signal_level_transition.emit(scene_uid, entry)
+	
 func get_ysort_container() -> Node2D:
 	return ysort_container
 	
@@ -49,3 +49,14 @@ func get_ysort_container() -> Node2D:
 
 # Provides the camera used in the level
 @abstract func get_player_camera() -> Camera2D
+
+
+## The PlayerSpawn whose Entry Id matches, or null (MainGame then uses the default spawn)
+func find_spawn(entry: StringName) -> PlayerSpawn:
+	if entry == &"":
+		return null
+	for node in find_children("*", "Marker2D", true, false):
+		if node is PlayerSpawn and node.entry_id == entry:
+			return node
+	push_warning("%s: no PlayerSpawn with Entry Id '%s'" % [name, entry])
+	return null

@@ -1,0 +1,59 @@
+~ start
+if Story.is_set("tock_dead")
+	=> grieving
+elif Story.is_set("tock_resolved")
+	=> home
+elif Story.is_set("fed_tick")
+	=> fed
+elif Story.is_set("robbed_tock")
+	=> robbed
+
+Tick: Shhh. You're going to scare it away!
+Tick: I've been feeding this machine Paper for ages.[wait=0.4] still hasn't given me anything.
+Tick: Grampa says it only eats [color=#E8C66A] Those shiny rocks[/color]
+Tick: I never seen a shiny rock.[wait=0.3] Maybe it just needs more Paper.
+
+~ normal
+
+- What does it give you?
+	Tick: All sorts of things! That's what Grampa says.
+	Tick: Swords, armor, tools... even things nobody's ever seen before!
+	Tick: He said I should try to find a shiny rock to feed it.
+	=> normal
+- Why do they call you Tick?
+	Tick: Because Grampa is Tock![wait=0.3] Grandpa says a clock needs both to keep going.
+	Tick: He says I'm his second hand. He says I keep him moving.
+	Tick: I think he would get lost without me. 
+	=> normal
+- Bye, Tick.
+	Tick: Bye, Mister Coren!
+	=> END
+
+~ robbed
+Tick: Somebody took Grampa's money. All of it.
+Tick: Said it's alright. [wait=0.3] But I hear his stomach growling at night.
+- Give her your Wrapped Bread. [if has_wanted_item()]
+	if give_wanted_item() and Story.set_flag("fed_tick")
+		Tick: Oh! Is that for me?[wait=0.4] Thank you, Mister Coren!
+		Tick: (She eats half and carefully wraps up the rest.)
+		Tick: Im going to save the best part for grandpa.[wait=0.3] He likes the soft middle.
+		Tick: (old man voice) My teeth aren't what they used to be. (Tick Giggles)
+	=> END
+- Leave.
+	=> END
+
+~ fed
+Tick: Grandpa ate all his bread!.[wait=0.3] He said it was the best bread he'd ever tasted.
+Tick: He also said that about the gumball I found in the dirt.
+=> END
+
+~ home
+Tick: Grampa's says marching keeps your feet ready for anything. [wait=0.3] Left, right, left, right...
+=> END
+
+~ grieving
+Tick: (She's holding Tocks old pocket watch.)
+Tick: I've been winding it, just like he taught me.
+Tick: (she looks down at the watch)[wait=0.5] Grampa said I was his second hand.
+Tick: What happens to a clock when it loses a hand?
+=> END

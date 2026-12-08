@@ -1,18 +1,20 @@
-[gd_scene load_steps=64 format=4 uid="uid://c7ta2yrs1skiv"]
+[gd_scene load_steps=85 format=4 uid="uid://c7ta2yrs1skiv"]
 
 [ext_resource type="Script" uid="uid://cxutdub26i0xk" path="res://src/scripts/gameplay/levels/pinetop_level.gd" id="1_4lyj1"]
-[ext_resource type="Texture2D" uid="uid://c6th1y07afllv" path="res://assets/art/world/background/Pinetop.png" id="1_5jvs3"]
 [ext_resource type="Texture2D" uid="uid://iijitnugiqqs" path="res://assets/art/world/tilesets/Dirt_Tileset.png" id="2_4lyj1"]
 [ext_resource type="Texture2D" uid="uid://p807cykow3ua" path="res://assets/art/world/tilesets/Grass_Cliff_Tilleset.png" id="3_6yn8d"]
 [ext_resource type="Texture2D" uid="uid://ekioh2bknwxg" path="res://assets/art/world/tilesets/XL_Cliff_Tilleset.png" id="4_k837i"]
 [ext_resource type="Texture2D" uid="uid://ck1wv01qsu35j" path="res://assets/art/world/tilesets/Cliff_Tilleset.png" id="5_1jrbf"]
+[ext_resource type="Texture2D" uid="uid://bylmlor2qslp5" path="res://assets/art/world/background/Forest_Floor.png" id="5_lew1r"]
+[ext_resource type="Texture2D" uid="uid://18exx2idainq" path="res://assets/art/world/background/Vert_Mid_Open_Tree_Border.png" id="6_5ufmx"]
 [ext_resource type="PackedScene" uid="uid://rmlvuxhw0vsa" path="res://src/scenes/environment/bush.tscn" id="6_5yxh6"]
+[ext_resource type="Texture2D" uid="uid://co0d4nkvtl2jk" path="res://assets/art/world/background/Hori_Mid_Open_Tree_Border.png" id="7_8iian"]
 [ext_resource type="PackedScene" uid="uid://c42yuba7fle7w" path="res://src/scenes/environment/grass.tscn" id="7_qor0u"]
 [ext_resource type="PackedScene" uid="uid://cpk6q70vvd250" path="res://src/scenes/environment/pine_tree.tscn" id="8_5mcfq"]
 [ext_resource type="PackedScene" uid="uid://chv2yucrmwmy" path="res://src/scenes/environment/sidewalk_tile_map_layer.tscn" id="9_jhq8u"]
 [ext_resource type="Resource" uid="uid://fbupvg8y0ytj" path="res://src/data/items/base/water/empty_bottle.tres" id="12_hluoh"]
 [ext_resource type="PackedScene" uid="uid://xlnt288qv7ow" path="res://src/scenes/systems/player_camera.tscn" id="17_k837i"]
-[ext_resource type="PackedScene" uid="uid://daud4mdxxst8s" path="res://src/scenes/levels/player_spawn.tscn" id="18_1jrbf"]
+[ext_resource type="PackedScene" uid="uid://daud4mdxxst8s" path="res://src/scenes/systems/player_spawn.tscn" id="18_1jrbf"]
 [ext_resource type="PackedScene" uid="uid://chgy8s6ntggq1" path="res://src/scenes/levels/level_transition.tscn" id="19_1jrbf"]
 [ext_resource type="PackedScene" uid="uid://qsqhwvx07s7m" path="res://src/scenes/pickups/world_pickup.tscn" id="20_gv0hn"]
 [ext_resource type="Resource" uid="uid://b7lxltf6eucdp" path="res://src/data/items/base/resin/pine_sap.tres" id="21_rub47"]
@@ -31,7 +33,6 @@
 [ext_resource type="Texture2D" uid="uid://cft1p6ddebsg1" path="res://assets/art/world/buildings/wall_v/Beige.png" id="27_hluoh"]
 [ext_resource type="Script" uid="uid://brhxoormf4k1a" path="res://src/scripts/gameplay/levels/story_line_trigger.gd" id="28_edh41"]
 [ext_resource type="PackedScene" uid="uid://vlcrtclciwoj" path="res://src/scenes/environment/bench.tscn" id="30_0myoh"]
-[ext_resource type="Texture2D" uid="uid://docvvixfhcc13" path="res://assets/art/world/structures/ball_machine.png" id="32_uwfvn"]
 [ext_resource type="PackedScene" uid="uid://b4fko8xn6n1oo" path="res://src/scenes/npc/pinetop/Chauntecleer.tscn" id="36_edh41"]
 [ext_resource type="Script" uid="uid://bcmryix4lsf7u" path="res://src/scripts/gameplay/levels/inn_tutorial.gd" id="36_hluoh"]
 [ext_resource type="PackedScene" uid="uid://ckbskndtshydm" path="res://src/scenes/environment/well.tscn" id="36_ij7kw"]
@@ -41,6 +42,18 @@
 [ext_resource type="Resource" uid="uid://y7v21kfps45x" path="res://src/data/items/base/condiments/hot_sauce_packet.tres" id="39_hjvrv"]
 [ext_resource type="Resource" uid="uid://bny8jw3tnrnmd" path="res://src/data/items/base/breads/wrapped_bread.tres" id="40_dejo2"]
 [ext_resource type="PackedScene" uid="uid://dvortvb7heg4q" path="res://src/scenes/buildings/veterans_home.tscn" id="41_x25ac"]
+[ext_resource type="Resource" uid="uid://dnw0ssctbqahg" path="res://dialogue/pinetop/mundo.dialogue" id="42_i3be7"]
+[ext_resource type="PackedScene" uid="uid://blvxppq0pghjq" path="res://src/scenes/npc/pinetop/mundo.tscn" id="42_rht05"]
+[ext_resource type="PackedScene" uid="uid://dpmjma8x0foo1" path="res://src/scenes/npc/pinetop/tock.tscn" id="43_dejo2"]
+[ext_resource type="PackedScene" uid="uid://bry1s2upen4xs" path="res://src/scenes/npc/pinetop/tick.tscn" id="44_qvvkk"]
+[ext_resource type="Resource" uid="uid://deskxscismuwj" path="res://dialogue/pinetop/tock.dialogue" id="44_vfrvg"]
+[ext_resource type="Resource" uid="uid://ceqngkbnkt5lk" path="res://dialogue/pinetop/tick.dialogue" id="46_hohrp"]
+[ext_resource type="PackedScene" uid="uid://bkrqxl10p36bj" path="res://src/scenes/npc/pinetop/gumball_machine.tscn" id="46_vfrvg"]
+[ext_resource type="Resource" uid="uid://0gxvtk2e62xx" path="res://src/data/currency/runes.tres" id="47_xyfvh"]
+[ext_resource type="Script" uid="uid://c058yosqyob7s" path="res://src/scripts/core/resources/items/gumball_prize.gd" id="48_v6jdt"]
+[ext_resource type="Resource" uid="uid://b55fred8g43yx" path="res://dialogue/pinetop/gumball_machine.dialogue" id="49_k4nxy"]
+[ext_resource type="Resource" uid="uid://bvtk00hmuja0n" path="res://src/data/weapons/gear/wooden_sword.tres" id="49_v6jdt"]
+[ext_resource type="Texture2D" uid="uid://c5upofkor4ya1" path="res://assets/art/world/items/currency/orb.png" id="51_k4nxy"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5qq27"]
 texture = ExtResource("2_4lyj1")
@@ -1431,19 +1444,19 @@ metadata/_custom_type_script = "uid://cifuctryor0h6"
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ij7kw"]
 size = Vector2(111, 33)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_x25ac"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1uart"]
 size = Vector2(32, 264)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_rht05"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c3imk"]
 size = Vector2(156, 104)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_hjvrv"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7fr66"]
 size = Vector2(124, 104)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_dejo2"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aaxvj"]
 size = Vector2(32, 264)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_qvvkk"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nnydm"]
 size = Vector2(32, 172)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_mr3o5"]
@@ -1485,12 +1498,55 @@ item = ExtResource("40_dejo2")
 currency = ExtResource("25_8barc")
 metadata/_custom_type_script = "uid://cifuctryor0h6"
 
+[sub_resource type="Resource" id="Resource_k4nxy"]
+script = ExtResource("48_v6jdt")
+gear = ExtResource("49_v6jdt")
+weight = 20
+rarity = "Uncommon"
+metadata/_custom_type_script = "uid://c058yosqyob7s"
+
+[sub_resource type="Resource" id="Resource_i3be7"]
+script = ExtResource("48_v6jdt")
+orbs = 1
+weight = 3
+rarity = "Legendary"
+metadata/_custom_type_script = "uid://c058yosqyob7s"
+
+[sub_resource type="Resource" id="Resource_3dsml"]
+script = ExtResource("48_v6jdt")
+item = ExtResource("38_rht05")
+weight = 35
+metadata/_custom_type_script = "uid://c058yosqyob7s"
+
+[sub_resource type="Resource" id="Resource_lew1r"]
+script = ExtResource("48_v6jdt")
+item = ExtResource("39_hjvrv")
+weight = 30
+metadata/_custom_type_script = "uid://c058yosqyob7s"
+
+[sub_resource type="Resource" id="Resource_5ufmx"]
+script = ExtResource("48_v6jdt")
+item = ExtResource("12_hluoh")
+weight = 12
+rarity = "Rare"
+metadata/_custom_type_script = "uid://c058yosqyob7s"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xp2id"]
+size = Vector2(124, 26)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3g6gx"]
+size = Vector2(20, 126)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2mh2b"]
+size = Vector2(22, 124)
+
 [node name="Pinetop_Level" type="Node2D" node_paths=PackedStringArray("inn_bed")]
 y_sort_enabled = true
 position = Vector2(2, 4)
 script = ExtResource("1_4lyj1")
 inn_bed = NodePath("LevelObjects/Inn/RestStations/Bed")
 kira_dialogue = ExtResource("26_r8erc")
+grid_pos = Vector2i(5, 7)
 metadata/_edit_group_ = true
 
 [node name="Player" type="Node2D" parent="."]
@@ -1501,12 +1557,40 @@ enabled = true
 [node name="PlayerSpawn" parent="Player" instance=ExtResource("18_1jrbf")]
 position = Vector2(128, 319)
 
+[node name="player_spawn" parent="Player" instance=ExtResource("18_1jrbf")]
+position = Vector2(701, 68)
+entry_id = &"north"
+
+[node name="player_spawn2" parent="Player" instance=ExtResource("18_1jrbf")]
+position = Vector2(1215, 608)
+entry_id = &"east"
+
+[node name="player_spawn3" parent="Player" instance=ExtResource("18_1jrbf")]
+position = Vector2(44, 729)
+entry_id = &"west"
+
 [node name="Background" type="Node2D" parent="."]
 
 [node name="Grass" type="TextureRect" parent="Background"]
 offset_right = 1280.0
 offset_bottom = 1280.0
-texture = ExtResource("1_5jvs3")
+texture = ExtResource("5_lew1r")
+
+[node name="VertMidOpenTreeBorder" type="Sprite2D" parent="Background"]
+position = Vector2(-160, 733)
+texture = ExtResource("6_5ufmx")
+
+[node name="VertMidOpenTreeBorder2" type="Sprite2D" parent="Background"]
+position = Vector2(1440, 601)
+texture = ExtResource("6_5ufmx")
+
+[node name="HoriMidOpenTreeBorder" type="Sprite2D" parent="Background"]
+position = Vector2(609, 1440)
+texture = ExtResource("7_8iian")
+
+[node name="HoriMidOpenTreeBorder2" type="Sprite2D" parent="Background"]
+position = Vector2(640, -160)
+texture = ExtResource("7_8iian")
 
 [node name="Tilemaps" type="Node2D" parent="."]
 
@@ -1532,41 +1616,41 @@ tile_map_data = PackedByteArray("AAAZAA4AAAACAAMAAAAYAA4AAAAAAAMAAAAZAAwAAAAHAAM
 [node name="LevelObjects" type="Node2D" parent="."]
 y_sort_enabled = true
 
-[node name="WorldPickup4" parent="LevelObjects" instance=ExtResource("20_gv0hn")]
+[node name="WaterBottle" parent="LevelObjects" instance=ExtResource("20_gv0hn")]
 position = Vector2(911, 1146)
 item = ExtResource("12_hluoh")
 
 [node name="Puck" parent="LevelObjects" instance=ExtResource("23_r2vu5")]
-position = Vector2(257, 879)
+position = Vector2(188, 887)
 collision_mask = 1
 stock = Array[ExtResource("24_2eo4s")]([SubResource("Resource_5pmsa"), SubResource("Resource_r8erc")])
 npc_name = "Puck "
 
-[node name="WorldPickup2" parent="LevelObjects" instance=ExtResource("20_gv0hn")]
-position = Vector2(373, 629)
+[node name="Sap" parent="LevelObjects" instance=ExtResource("20_gv0hn")]
+position = Vector2(224, 623)
 item = ExtResource("21_rub47")
 
-[node name="WorldPickup3" parent="LevelObjects" instance=ExtResource("20_gv0hn")]
-position = Vector2(353, 656)
+[node name="Feather" parent="LevelObjects" instance=ExtResource("20_gv0hn")]
+position = Vector2(283, 664)
 item = ExtResource("22_54h85")
 
 [node name="Grass" parent="LevelObjects" instance=ExtResource("7_qor0u")]
 position = Vector2(799, 527)
 
 [node name="Pinetree" parent="LevelObjects" instance=ExtResource("8_5mcfq")]
-position = Vector2(385, 657)
+position = Vector2(231, 643)
 
 [node name="Bush4" parent="LevelObjects" instance=ExtResource("6_5yxh6")]
-position = Vector2(239, 668)
+position = Vector2(567, 826)
 
 [node name="Bush3" parent="LevelObjects" instance=ExtResource("6_5yxh6")]
-position = Vector2(180, 668)
+position = Vector2(526, 826)
 
 [node name="Bush2" parent="LevelObjects" instance=ExtResource("6_5yxh6")]
-position = Vector2(531, 668)
+position = Vector2(485, 826)
 
 [node name="Bush" parent="LevelObjects" instance=ExtResource("6_5yxh6")]
-position = Vector2(590, 668)
+position = Vector2(444, 826)
 
 [node name="WitchHut" parent="LevelObjects" instance=ExtResource("25_edh41")]
 position = Vector2(844, 483)
@@ -1582,22 +1666,22 @@ position = Vector2(-213.5, 158.5)
 shape = SubResource("RectangleShape2D_ij7kw")
 
 [node name="CollisionShape2D" parent="LevelObjects/Inn/SideWall_Guestroom/FadeArea" index="0"]
-shape = SubResource("RectangleShape2D_x25ac")
+shape = SubResource("RectangleShape2D_1uart")
 
 [node name="CollisionShape2D" parent="LevelObjects/Inn/FaceWall_Restroom/FadeArea" index="0"]
-shape = SubResource("RectangleShape2D_rht05")
+shape = SubResource("RectangleShape2D_c3imk")
 
 [node name="CollisionShape2D" parent="LevelObjects/Inn/FaceWall_Guestroom/FadeArea" index="0"]
-shape = SubResource("RectangleShape2D_hjvrv")
+shape = SubResource("RectangleShape2D_7fr66")
 
 [node name="CollisionShape2D" parent="LevelObjects/Inn/SideWall_Restroom/FadeArea" index="0"]
-shape = SubResource("RectangleShape2D_dejo2")
+shape = SubResource("RectangleShape2D_aaxvj")
 
 [node name="Sprite2D" parent="LevelObjects/Inn/SideWall_Bedroom" index="0"]
 texture = ExtResource("27_hluoh")
 
 [node name="CollisionShape2D" parent="LevelObjects/Inn/SideWall_Bedroom/FadeArea" index="0"]
-shape = SubResource("RectangleShape2D_qvvkk")
+shape = SubResource("RectangleShape2D_nnydm")
 
 [node name="HalogramProjector_Sleeping" parent="LevelObjects/Inn" index="17"]
 projector_id = &"Sleep"
@@ -1622,48 +1706,98 @@ position = Vector2(39, -32.5)
 shape = SubResource("RectangleShape2D_mr3o5")
 
 [node name="Beehive" parent="LevelObjects" instance=ExtResource("22_gv0hn")]
+z_index = 0
+z_as_relative = false
 y_sort_enabled = true
-position = Vector2(414, 630)
+position = Vector2(260, 617)
 
 [node name="MerchantTent" type="Sprite2D" parent="LevelObjects"]
 position = Vector2(257, 853)
 texture = ExtResource("26_ralhq")
 
 [node name="RestStation" parent="LevelObjects" instance=ExtResource("30_0myoh")]
-position = Vector2(558, 680)
+position = Vector2(551, 850)
+
+[node name="Inn_Tutorial" type="Node" parent="LevelObjects" node_paths=PackedStringArray("stations", "door_blocker", "door_warning")]
+script = ExtResource("36_hluoh")
+stations = [NodePath("../Inn/RestStations/Bath"), NodePath("../Inn/RestStations/Bed"), NodePath("../Inn/RestStations/Chair"), NodePath("../Inn/RestStations/Fire"), NodePath("../Inn/RestStations/Toilet")]
+door_blocker = NodePath("../Inn/StaticBody2D/Doorblocker")
+door_warning = NodePath("../Inn/Doorwarning")
+kira_dialogue = ExtResource("26_r8erc")
+
+[node name="Chauntecleer" parent="LevelObjects" instance=ExtResource("36_edh41")]
+position = Vector2(781, 25)
+
+[node name="Restock_Machine" parent="LevelObjects" instance=ExtResource("37_hluoh")]
+position = Vector2(566, 626)
+stock = Array[ExtResource("24_2eo4s")]([SubResource("Resource_v05kk"), SubResource("Resource_g548n"), SubResource("Resource_avmt6"), SubResource("Resource_is6yk")])
+
+[node name="Well" parent="LevelObjects" instance=ExtResource("36_ij7kw")]
+position = Vector2(991, 1098)
+
+[node name="RestStation2" parent="LevelObjects" instance=ExtResource("30_0myoh")]
+position = Vector2(460, 851)
+script = null
+
+[node name="SargeHome" parent="LevelObjects" instance=ExtResource("41_x25ac")]
+position = Vector2(160, 1136)
+
+[node name="Mundo" parent="LevelObjects" instance=ExtResource("42_rht05")]
+position = Vector2(1213, 515)
+npc_name = "Mundo"
+dialogue = ExtResource("42_i3be7")
+
+[node name="Tock" parent="LevelObjects" instance=ExtResource("43_dejo2")]
+position = Vector2(501, 886)
+npc_name = "Tock"
+dialogue = ExtResource("44_vfrvg")
+
+[node name="Tick" parent="LevelObjects" instance=ExtResource("44_qvvkk")]
+position = Vector2(419, 637)
+npc_name = "Tick"
+dialogue = ExtResource("46_hohrp")
+
+[node name="Gumball_Machine" parent="LevelObjects" instance=ExtResource("46_vfrvg")]
+position = Vector2(466, 625)
+currency = ExtResource("47_xyfvh")
+prizes = Array[ExtResource("48_v6jdt")]([SubResource("Resource_k4nxy"), SubResource("Resource_i3be7"), SubResource("Resource_3dsml"), SubResource("Resource_lew1r"), SubResource("Resource_5ufmx")])
+npc_name = "Gumball Machine"
+dialogue = ExtResource("49_k4nxy")
+
+[node name="Orb" parent="LevelObjects" instance=ExtResource("20_gv0hn")]
+position = Vector2(313, 533)
+orbs = 1
+orb_sprite = ExtResource("51_k4nxy")
+pickup_id = &"orb_pinetop_floor"
 
 [node name="Transitions" type="Node2D" parent="."]
 
 [node name="LevelTransition" parent="Transitions" instance=ExtResource("19_1jrbf")]
-destination_level_uid = "uid://c7ta2yrs1skiv"
+position = Vector2(694, 26)
+destination_level_uid = "uid://dbabnbulyoo7v"
+destination_entry = &"south edge"
 
-[node name="BallMachine" type="Sprite2D" parent="."]
-position = Vector2(287, 662)
-texture = ExtResource("32_uwfvn")
+[node name="CollisionShape2D" parent="Transitions/LevelTransition" index="0"]
+position = Vector2(10, -13)
+shape = SubResource("RectangleShape2D_xp2id")
 
-[node name="Inn_Tutorial" type="Node" parent="." node_paths=PackedStringArray("stations", "door_blocker", "door_warning")]
-script = ExtResource("36_hluoh")
-stations = [NodePath("../LevelObjects/Inn/RestStations/Bath"), NodePath("../LevelObjects/Inn/RestStations/Bed"), NodePath("../LevelObjects/Inn/RestStations/Chair"), NodePath("../LevelObjects/Inn/RestStations/Fire"), NodePath("../LevelObjects/Inn/RestStations/Toilet")]
-door_blocker = NodePath("../LevelObjects/Inn/StaticBody2D/Doorblocker")
-door_warning = NodePath("../LevelObjects/Inn/Doorwarning")
-kira_dialogue = ExtResource("26_r8erc")
+[node name="LevelTransition2" parent="Transitions" instance=ExtResource("19_1jrbf")]
+position = Vector2(8, 736)
+destination_level_uid = "uid://c632axesx88a4"
+destination_entry = &"east edge"
 
-[node name="Chauntecleer" parent="." instance=ExtResource("36_edh41")]
-position = Vector2(1227, 509)
+[node name="CollisionShape2D" parent="Transitions/LevelTransition2" index="0"]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_3g6gx")
 
-[node name="Restock_Machine" parent="." instance=ExtResource("37_hluoh")]
-position = Vector2(475, 662)
-stock = Array[ExtResource("24_2eo4s")]([SubResource("Resource_v05kk"), SubResource("Resource_g548n"), SubResource("Resource_avmt6"), SubResource("Resource_is6yk")])
+[node name="LevelTransition3" parent="Transitions" instance=ExtResource("19_1jrbf")]
+position = Vector2(1268, 591)
+destination_level_uid = "uid://c1bndb0ubyj61"
+destination_entry = &"west edge"
 
-[node name="Well" parent="." instance=ExtResource("36_ij7kw")]
-position = Vector2(991, 1098)
-
-[node name="RestStation" parent="." instance=ExtResource("30_0myoh")]
-position = Vector2(209, 680)
-script = null
-
-[node name="SargeHome" parent="." instance=ExtResource("41_x25ac")]
-position = Vector2(160, 1144)
+[node name="CollisionShape2D" parent="Transitions/LevelTransition3" index="0"]
+position = Vector2(1, 15)
+shape = SubResource("RectangleShape2D_2mh2b")
 
 [editable path="LevelObjects/Pinetree"]
 [editable path="LevelObjects/WitchHut"]
@@ -1678,3 +1812,6 @@ position = Vector2(160, 1144)
 [editable path="LevelObjects/Inn/HalogramProjector_Bedroom"]
 [editable path="LevelObjects/Inn/HalogramProjector_Sleeping"]
 [editable path="LevelObjects/Inn/KiraHologram"]
+[editable path="Transitions/LevelTransition"]
+[editable path="Transitions/LevelTransition2"]
+[editable path="Transitions/LevelTransition3"]

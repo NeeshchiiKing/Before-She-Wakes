@@ -4,6 +4,8 @@ extends StaticBody2D
 @export var npc_name: String = "NPC"
 @export var dialogue: DialogueResource
 @export var dialogue_start: String = "start"
+## Something the player can hand this NPC (Tick: wrapped_bread.tres). Empty = nothing.
+@export var wanted_item : ItemDefinition
 
 @onready var interact_area: Area2D = $InteractArea
 @onready var prompt: Label = $Prompt
@@ -54,3 +56,13 @@ func _on_body_exited(body: Node2D) -> void:
 	if body.is_in_group("player"):
 		player_in_range = false
 		prompt.visible = false
+
+func has_wanted_item() -> bool:
+	var player := get_tree().get_first_node_in_group("player")
+	return wanted_item != null and player != null and player.inventory.count_of(wanted_item) > 0
+
+## Takes one from the player. Returns true so dialogue can use it in an `if`.
+func give_wanted_item() -> bool:
+	var player := get_tree().get_first_node_in_group("player")
+	return has_wanted_item() and player.inventory.remove(wanted_item)
+	

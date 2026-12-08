@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="RegionDefinition" load_steps=6 format=3 uid="uid://0aufk2nkq25x"]
+
+[ext_resource type="Script" uid="uid://bxnkvhbhkvkej" path="res://src/scripts/core/resources/enemies/EnemyDefinition.gd" id="1_nnwab"]
+[ext_resource type="Script" uid="uid://la0mthos77cl" path="res://src/scripts/core/resources/world/region_definition.gd" id="2_8av7f"]
+[ext_resource type="Texture2D" uid="uid://c6j2fhqc2a43b" path="res://assets/art/characters/enemies/flying_enemy.png" id="2_6864t"]
+[ext_resource type="PackedScene" uid="uid://c0etdxlpy7n5n" path="res://src/scenes/enemies/crow_enemy.tscn" id="3_5133k"]
+
+[sub_resource type="Resource" id="Resource_pqatu"]
+script = ExtResource("1_nnwab")
+display_name = "Crow"
+scene = ExtResource("3_5133k")
+preview_texture = ExtResource("2_6864t")
+metadata/_custom_type_script = "uid://bxnkvhbhkvkej"
+
+[resource]
+script = ExtResource("2_8av7f")
+grid_pos = Vector2i(4, 7)
+region_name = "Forest"
+enemies = Array[ExtResource("1_nnwab")]([SubResource("Resource_pqatu")])
+npcs = null
+metadata/_custom_type_script = "uid://la0mthos77cl"

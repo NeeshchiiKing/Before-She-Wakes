@@ -1,0 +1,65 @@
+~ start
+if Story.is_set("tock_resolved")
+	=> after
+elif Story.is_set("robbed_tock")
+	=> robbed
+Old Tock: (He winds a cracked pocket watch.[wait=0.3] The hands don't move.)
+Old Tock: Strange thing, time. Keeps Marching whether you're ready or not.
+Old Tock: The machines aren't dead, boy. They're waiting.[wait=0.4] But not for much longer.
+=> talk
+
+~ talk
+- The machines?
+	Old Tock: Everybody wants to believe the war is over. [wait=0.3] But I know those machines.
+	Old Tock: I worked on them. Watch them tear the world apart. 
+	Old Tock: They make a sound when they're idle. A little hum.
+	Old Tock: I hear that same hum now.
+	=> talk
+- You were a soldier?
+	Old Tock: Sergeant Bartholomew Tock. Third Iron Company. Tech Division.[wait=0.4] I kept the machines running.
+	Old Tock: We were told we were building a better world. 
+	Old Tock: ...That body of yours.[wait=0.3] Doesn't look like the sort you are born with.
+	Old Tock: War left a mark on you too son. 
+	=> talk
+- Your watch is broken.
+	Old Tock: Stopped the day the war ended. Still wind it every morning. Eighty years, give or take.
+	Old Tock: Tick says It's a waste of time, shes probably right.
+	Old Tock: But if this watch ever starts to tick again....[wait=0.4] Well, I know our troubles have only just begun.
+	=> talk
+- Tick?
+	Old Tock: Found in the woods. Same as everybody in this town.
+	Old Tock: Tick seems fitting, following me everywhere,but she's always one step ahead of me.
+	Old Tock: She's been feeding Paper to that old machine. Told her it needs Runes.[wait=0.4] Can't fault her for trying.
+	=> talk
+- Take care, Tock.
+	Old Tock: Remember, if you hear humming, Dont go looking for it.[wait=0.4] Just run.
+	=> END
+
+~ robbed
+Old Tock: Somebody's been in my house.
+if Story.is_set("tock_door_forced")
+	Old Tock: Kicked my door clean off the hinges.[wait=0.3] Didn't even bother the lock.
+Old Tock: Took my service rifle.[wait=0.3] Eighty years I kept that rifle. Hasn't been fired since the war.
+Old Tock: Took the Paper I was saving for Tick, too.
+- I'm sorry, Tock.
+	Old Tock: I've lost plenty. Good friends. Most of my hearing.[wait=0.5] you start to think the worst is behind you.
+	Old Tock: Then someone reminds you there's still plenty left to lose. [wait=0.6] ...You wouldn't happen to know anything about this would you?
+	=> END
+- Leave.
+	Old Tock: Keep your eyes open. 
+	=> END
+
+~ after
+if Story.is_set("robbed_tock") and Story.is_set("robbed_tock_stash")
+	Old Tock: Things got desperate.[wait=0.3] Had to dig up my emergency stash...
+	Old Tock: And wouldn't you know it? Someone found that too!
+	Old Tock: Your wife must have heard of it.[wait=0.3] Makes sure tick has enough to eat. She's a wonderful woman.
+0	Old Tock: Coren. You hold on to her.[wait=0.6] I owe you both more than I could ever repay
+elif Story.is_set("robbed_tock")
+	Old Tock: Things got desperate for a while.[wait=0.3] Had to go dig up my emergency stash. Never thought I'd see the day I'd need it.
+	Old Tock: Tick says someone gave her bread when she was hungry.
+	Old Tock: Wouldn't tell me who. Little thing's got a secretive streak.
+else
+	Old Tock: The hum's getting louder, Coren.[wait=0.4] I hear it when the wind picks up.
+	Old Tock: Tick made me promise to stop talking about it at dinner. So, between you and me.[wait=0.3] keep your rifle close.
+=> END

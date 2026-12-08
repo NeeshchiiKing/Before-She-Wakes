@@ -26,3 +26,10 @@ func say(dialogue : DialogueResource, title : String = "start") -> void:
 	await DialogueManager.dialogue_ended
 	if is_instance_valid(balloon):
 		balloon.queue_free()
+
+## Call when Coren comes home after finishing his first path (the act-two twist).
+## Locks in Old Tock's fate: robbed and Tick never fed = he doesn't make it.
+func resolve_tock() -> void:
+	set_flag(&"tock_resolved")
+	if is_set(&"robbed_tock") and not is_set(&"fed_tick"):
+		set_flag(&"tock_dead")

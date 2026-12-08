@@ -1,10 +1,15 @@
-[gd_scene load_steps=26 format=3 uid="uid://dvortvb7heg4q"]
+[gd_scene load_steps=34 format=3 uid="uid://dvortvb7heg4q"]
 
 [ext_resource type="PackedScene" uid="uid://jkqjbyugurqw" path="res://src/scenes/buildings/building.tscn" id="1_as52w"]
 [ext_resource type="Texture2D" uid="uid://163cgr8f1hk8" path="res://assets/art/world/buildings/pinetop/Veterans_Home_Int.png" id="2_convn"]
 [ext_resource type="Texture2D" uid="uid://4je4xglnb4g7" path="res://assets/art/world/buildings/pinetop/Veterans_Home.png" id="3_iuutw"]
 [ext_resource type="PackedScene" uid="uid://dmgraqelucfwy" path="res://src/scenes/environment/obstacle.tscn" id="4_convn"]
+[ext_resource type="Script" uid="uid://bdcis46s0tbbq" path="res://src/scripts/core/resources/obstacles/obstacle_solution.gd" id="5_ggwn1"]
 [ext_resource type="Texture2D" uid="uid://b022226e1j8d2" path="res://assets/art/world/buildings/pinetop/locked_door.png" id="5_iuutw"]
+[ext_resource type="PackedScene" uid="uid://qsqhwvx07s7m" path="res://src/scenes/pickups/world_pickup.tscn" id="7_n0fnr"]
+[ext_resource type="Resource" uid="uid://c2ae7igrn7je2" path="res://src/data/weapons/gear/rifle.tres" id="8_7pnt5"]
+[ext_resource type="Resource" uid="uid://b505vph8srrjv" path="res://src/data/currency/paper.tres" id="9_ax0dp"]
+[ext_resource type="Resource" uid="uid://ceb15jjqewe6v" path="res://src/data/currency/gold.tres" id="10_i3oq3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_any7m"]
 size = Vector2(385, 50)
@@ -23,6 +28,22 @@ size = Vector2(210, 32)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7pnt5"]
 size = Vector2(384, 288)
+
+[sub_resource type="Resource" id="Resource_any7m"]
+script = ExtResource("5_ggwn1")
+animation = &"unlock"
+fail_text = "The pins won't budge"
+metadata/_custom_type_script = "uid://bdcis46s0tbbq"
+
+[sub_resource type="Resource" id="Resource_rger7"]
+script = ExtResource("5_ggwn1")
+action_name = "Force It Open"
+attribute = "power"
+level = 4
+animation = &"kicked_in"
+fail_text = "The door doesn't move an inch"
+sets_flag = &"sarge_door_forced"
+metadata/_custom_type_script = "uid://bdcis46s0tbbq"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_any7m"]
 atlas = ExtResource("5_iuutw")
@@ -48,6 +69,10 @@ region = Rect2(144, 160, 48, 80)
 atlas = ExtResource("5_iuutw")
 region = Rect2(192, 160, 48, 80)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_iuutw"]
+atlas = ExtResource("5_iuutw")
+region = Rect2(192, 0, 48, 80)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_ax0dp"]
 atlas = ExtResource("5_iuutw")
 region = Rect2(0, 0, 48, 80)
@@ -67,14 +92,6 @@ region = Rect2(144, 0, 48, 80)
 [sub_resource type="AtlasTexture" id="AtlasTexture_0uteb"]
 atlas = ExtResource("5_iuutw")
 region = Rect2(192, 0, 48, 80)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_pvmjn"]
-atlas = ExtResource("5_iuutw")
-region = Rect2(0, 80, 48, 80)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_7eswe"]
-atlas = ExtResource("5_iuutw")
-region = Rect2(48, 80, 48, 80)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_lbvby"]
 animations = [{
@@ -102,8 +119,16 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_7pnt5")
 }],
-"loop": true,
+"loop": false,
 "name": &"kicked_in",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iuutw")
+}],
+"loop": false,
+"name": &"open",
 "speed": 5.0
 }, {
 "frames": [{
@@ -122,21 +147,16 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_0uteb")
 }],
-"loop": true,
-"name": &"open",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_pvmjn")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_7eswe")
-}],
-"loop": true,
+"loop": false,
 "name": &"unlock",
 "speed": 5.0
 }]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iuutw"]
+size = Vector2(48, 45)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ax0dp"]
+size = Vector2(61, 48)
 
 [node name="Building" instance=ExtResource("1_as52w")]
 
@@ -145,7 +165,6 @@ position = Vector2(0, -192)
 texture = ExtResource("2_convn")
 
 [node name="Top" parent="." index="2"]
-visible = false
 position = Vector2(0, -192)
 texture = ExtResource("3_iuutw")
 
@@ -175,9 +194,38 @@ shape = SubResource("RectangleShape2D_7pnt5")
 
 [node name="Obstacle" parent="." index="6" instance=ExtResource("4_convn")]
 position = Vector2(149, -136)
+solutions = Array[ExtResource("5_ggwn1")]([SubResource("Resource_any7m"), SubResource("Resource_rger7")])
+solved_flag = &"sarge_door_open"
+solved_animation = &"open"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Obstacle/Visual" index="0"]
 sprite_frames = SubResource("SpriteFrames_lbvby")
 animation = &"closed"
+
+[node name="CollisionShape2D" parent="Obstacle/Blocker" index="0"]
+position = Vector2(0, 17.5)
+shape = SubResource("RectangleShape2D_iuutw")
+
+[node name="CollisionShape2D" parent="Obstacle/InteractArea" index="0"]
+position = Vector2(-0.5, 15)
+shape = SubResource("RectangleShape2D_ax0dp")
+
+[node name="Rifle" parent="." index="7" instance=ExtResource("7_n0fnr")]
+position = Vector2(109, -42)
+gear = ExtResource("8_7pnt5")
+sets_flag = &"robbed_tock"
+pickup_id = &"tock_rifle"
+
+[node name="Paper" parent="." index="8" instance=ExtResource("7_n0fnr")]
+position = Vector2(153, -3)
+currency = ExtResource("9_ax0dp")
+sets_flag = &"robbed_tock"
+pickup_id = &"tock_paper"
+
+[node name="Forest stash" parent="." index="9" instance=ExtResource("7_n0fnr")]
+position = Vector2(62, -1)
+currency = ExtResource("10_i3oq3")
+sets_flag = &"robbed_tock_stash"
+pickup_id = &"tock_stash"
 
 [editable path="Obstacle"]

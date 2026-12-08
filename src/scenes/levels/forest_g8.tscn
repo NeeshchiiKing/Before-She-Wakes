@@ -1,0 +1,46 @@
+[gd_scene load_steps=7 format=3 uid="uid://c1bndb0ubyj61"]
+
+[ext_resource type="Script" uid="uid://6pcblee86g4v" path="res://world_level.gd" id="1_em3gp"]
+[ext_resource type="PackedScene" uid="uid://daud4mdxxst8s" path="res://src/scenes/systems/player_spawn.tscn" id="2_b85o2"]
+[ext_resource type="PackedScene" uid="uid://chgy8s6ntggq1" path="res://src/scenes/levels/level_transition.tscn" id="2_f12f0"]
+[ext_resource type="PackedScene" uid="uid://xlnt288qv7ow" path="res://src/scenes/systems/player_camera.tscn" id="3_5xp5i"]
+[ext_resource type="Texture2D" uid="uid://bylmlor2qslp5" path="res://assets/art/world/background/Forest_Floor.png" id="4_8vwj5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v3dlt"]
+size = Vector2(32, 165)
+
+[node name="ForestG8" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_em3gp")
+grid_pos = Vector2i(6, 7)
+
+[node name="Player" type="Node2D" parent="."]
+
+[node name="PlayerSpawn" parent="Player" instance=ExtResource("2_b85o2")]
+position = Vector2(114, 615)
+entry_id = &"west edge"
+
+[node name="PlayerCamera" parent="Player" instance=ExtResource("3_5xp5i")]
+enabled = true
+
+[node name="Background" type="Node2D" parent="."]
+
+[node name="TextureRect" type="TextureRect" parent="Background"]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("4_8vwj5")
+
+[node name="LevelObjects" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Transitions" type="Node2D" parent="."]
+
+[node name="LevelTransition" parent="Transitions" instance=ExtResource("2_f12f0")]
+position = Vector2(20, 617)
+destination_level_uid = "uid://c7ta2yrs1skiv"
+destination_entry = &"north"
+
+[node name="CollisionShape2D" parent="Transitions/LevelTransition" index="0"]
+shape = SubResource("RectangleShape2D_v3dlt")
+
+[editable path="Transitions/LevelTransition"]
