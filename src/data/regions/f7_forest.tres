@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="RegionDefinition" load_steps=2 format=3 uid="uid://d631630rbgfey"]
+
+[ext_resource type="Script" uid="uid://la0mthos77cl" path="res://src/scripts/core/resources/world/region_definition.gd" id="1_rd"]
+
+[resource]
+script = ExtResource("1_rd")
+grid_pos = Vector2i(5, 6)
+region_name = "Forest"
+metadata/_custom_type_script = "uid://la0mthos77cl"

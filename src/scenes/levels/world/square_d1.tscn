@@ -1,0 +1,157 @@
+[gd_scene load_steps=15 format=3 uid="uid://clbvjih1g4b8k"]
+
+[ext_resource type="Script" path="res://world_level.gd" id="1_wl"]
+[ext_resource type="PackedScene" uid="uid://daud4mdxxst8s" path="res://src/scenes/systems/player_spawn.tscn" id="2_sp"]
+[ext_resource type="PackedScene" uid="uid://xlnt288qv7ow" path="res://src/scenes/systems/player_camera.tscn" id="3_cam"]
+[ext_resource type="PackedScene" uid="uid://chgy8s6ntggq1" path="res://src/scenes/levels/level_transition.tscn" id="4_lt"]
+
+[sub_resource type="RectangleShape2D" id="wall_N"]
+size = Vector2(1408, 64)
+
+[sub_resource type="RectangleShape2D" id="wall_S0"]
+size = Vector2(624, 64)
+
+[sub_resource type="RectangleShape2D" id="wall_S1"]
+size = Vector2(624, 64)
+
+[sub_resource type="RectangleShape2D" id="wall_E0"]
+size = Vector2(64, 624)
+
+[sub_resource type="RectangleShape2D" id="wall_E1"]
+size = Vector2(64, 624)
+
+[sub_resource type="RectangleShape2D" id="wall_W0"]
+size = Vector2(64, 624)
+
+[sub_resource type="RectangleShape2D" id="wall_W1"]
+size = Vector2(64, 624)
+
+[sub_resource type="RectangleShape2D" id="exit_S"]
+size = Vector2(148, 39)
+
+[sub_resource type="RectangleShape2D" id="exit_E"]
+size = Vector2(39, 148)
+
+[sub_resource type="RectangleShape2D" id="exit_W"]
+size = Vector2(39, 148)
+
+[node name="SquareD1" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_wl")
+grid_pos = Vector2i(3, 0)
+
+[node name="Player" type="Node2D" parent="."]
+
+[node name="PlayerSpawn" parent="Player" instance=ExtResource("2_sp")]
+position = Vector2(640, 640)
+
+[node name="SpawnS" parent="Player" instance=ExtResource("2_sp")]
+position = Vector2(640, 1176)
+entry_id = &"south edge"
+facing = Vector2(0, -1)
+
+[node name="SpawnE" parent="Player" instance=ExtResource("2_sp")]
+position = Vector2(1176, 640)
+entry_id = &"east edge"
+facing = Vector2(-1, 0)
+
+[node name="SpawnW" parent="Player" instance=ExtResource("2_sp")]
+position = Vector2(104, 640)
+entry_id = &"west edge"
+facing = Vector2(1, 0)
+
+[node name="PlayerCamera" parent="Player" instance=ExtResource("3_cam")]
+enabled = true
+
+[node name="Background" type="Node2D" parent="."]
+
+[node name="Floor" type="ColorRect" parent="Background"]
+offset_right = 1280.0
+offset_bottom = 1280.0
+color = Color(0.6, 0.74, 0.55, 1)
+
+[node name="Label" type="Label" parent="Background"]
+offset_right = 1280.0
+offset_bottom = 1280.0
+modulate = Color(0, 0, 0, 0.45)
+theme_override_font_sizes/font_size = 72
+text = "D1\nOvergrowth"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LevelObjects" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Walls" type="Node2D" parent="."]
+
+[node name="WallN" type="StaticBody2D" parent="Walls"]
+position = Vector2(640, -32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallN"]
+shape = SubResource("wall_N")
+
+[node name="WallS0" type="StaticBody2D" parent="Walls"]
+position = Vector2(248.0, 1312)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallS0"]
+shape = SubResource("wall_S0")
+
+[node name="WallS1" type="StaticBody2D" parent="Walls"]
+position = Vector2(1032.0, 1312)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallS1"]
+shape = SubResource("wall_S1")
+
+[node name="WallE0" type="StaticBody2D" parent="Walls"]
+position = Vector2(1312, 248.0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallE0"]
+shape = SubResource("wall_E0")
+
+[node name="WallE1" type="StaticBody2D" parent="Walls"]
+position = Vector2(1312, 1032.0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallE1"]
+shape = SubResource("wall_E1")
+
+[node name="WallW0" type="StaticBody2D" parent="Walls"]
+position = Vector2(-32, 248.0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallW0"]
+shape = SubResource("wall_W0")
+
+[node name="WallW1" type="StaticBody2D" parent="Walls"]
+position = Vector2(-32, 1032.0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallW1"]
+shape = SubResource("wall_W1")
+
+[node name="Transitions" type="Node2D" parent="."]
+
+[node name="ExitS" parent="Transitions" instance=ExtResource("4_lt")]
+position = Vector2(640, 1260)
+destination_level_uid = "uid://bpo2wp2e5kb5k"
+destination_entry = &"north edge"
+
+[node name="CollisionShape2D" parent="Transitions/ExitS" index="0"]
+shape = SubResource("exit_S")
+
+[node name="ExitE" parent="Transitions" instance=ExtResource("4_lt")]
+position = Vector2(1260, 640)
+destination_level_uid = "uid://b4nj4e8ow8g75"
+destination_entry = &"west edge"
+
+[node name="CollisionShape2D" parent="Transitions/ExitE" index="0"]
+shape = SubResource("exit_E")
+
+[node name="ExitW" parent="Transitions" instance=ExtResource("4_lt")]
+position = Vector2(20, 640)
+destination_level_uid = "uid://dk2m0oaph28i6"
+destination_entry = &"east edge"
+
+[node name="CollisionShape2D" parent="Transitions/ExitW" index="0"]
+shape = SubResource("exit_W")
+
+[editable path="Transitions/ExitS"]
+[editable path="Transitions/ExitE"]
+[editable path="Transitions/ExitW"]
