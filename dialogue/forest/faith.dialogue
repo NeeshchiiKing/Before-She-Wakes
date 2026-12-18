@@ -1,0 +1,33 @@
+~ start
+if Story.is_set("met_faith_forest")
+	Faith: Dad! Still out here?
+	=> talk
+if Story.set_flag("met_faith_forest")
+	Faith: Dad? You're finally out here.
+	Faith: I was wondering when you'd make it into the woods.
+=> talk
+
+~ talk
+- What are you doing?
+	Faith: Looking for a way down.
+	Faith: I want to reach the lower part of the forest.
+	Faith: I may need to find a [color=#E8C66A] rope.[/color]
+	=> talk
+- Have you seen anything strange? [if not Story.is_set("baby_blob_returned")]
+	if Story.set_flag("faith_blob_hint")
+		Faith: There's a mother blob wandering around. 
+		Faith: Perhaps you could try helping her. I know how you love saving lost kittens.
+- The blob found her baby. [if Story.is_set("baby_blob_returned")]
+	Faith: You found it?[wait=0.3] I knew you would!
+	Faith: See? Not everything out here wants to hurt us.[wait=0.3] Some are just scared.
+	=> talk
+- You look worried? [if can_heal()]
+	Faith: Your hurt. [wait=0.3] (A soft light spreads from her hands.)
+	if heal_player()
+		Faith: Try not to undo my work before I see you again.
+	=> talk
+- Goodluck.
+	Faith: Thanks. I'll be home before dark, I promise.
+	Faith: Also Gorek is out here looking for you.
+	Faith: Has he ever beat you in a fight?
+	=> END

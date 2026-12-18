@@ -1,15 +1,28 @@
 [gd_resource type="Resource" script_class="WeaponData" load_steps=3 format=3 uid="uid://dbp61eh40myr2"]
 
-[ext_resource type="Script" uid="uid://ksele114qyee" path="res://src/scripts/gameplay/combat/attack_step.gd" id="1_beaqf"]
-[ext_resource type="Script" uid="uid://j2nm2pdnv7gt" path="res://src/scripts/core/resources/items/WeaponData.gd" id="2_amfhh"]
+[ext_resource type="Script" path="res://src/scripts/gameplay/combat/attack_step.gd" id="1_py8d2"]
+[ext_resource type="Script" path="res://src/scripts/core/resources/items/WeaponData.gd" id="2_amfhh"]
 
 [resource]
 script = ExtResource("2_amfhh")
 base_name = "Rifle"
 category = 2
+element = 0
+grip_offset = Vector2(0, 0)
+damaged_threshold = 0.5
+base_damage = 10.0
+attack_speed = 1.0
+poise_damage = 10.0
+tier_scale = 1
+crit_modifier = 1.5
 use_cost_resource = 2
 use_cost_amount = 2.0
 accuracy_type = 1
+max_durability = 100
+durability_per_swing = 1
+weight = 3.0
 two_handed = true
 required_attribute = 5
+required_points = 1
+combo = Array[ExtResource("1_py8d2")]([])
 metadata/_custom_type_script = "uid://j2nm2pdnv7gt"

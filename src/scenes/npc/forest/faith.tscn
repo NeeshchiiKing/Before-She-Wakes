@@ -1,0 +1,53 @@
+[gd_scene load_steps=9 format=3 uid="uid://csvv8m3ec7whg"]
+
+[ext_resource type="PackedScene" uid="uid://c77uusy8yhabd" path="res://src/scenes/npc/pinetop/npc_base.tscn" id="1_1bbsf"]
+[ext_resource type="Texture2D" uid="uid://bpulrysxhhp3" path="res://assets/art/characters/npc/Faith.png" id="2_oiuv0"]
+[ext_resource type="Script" uid="uid://cx4j3aw3tds5p" path="res://src/scripts/gameplay/npc/faith.gd" id="2_qoax1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oiuv0"]
+atlas = ExtResource("2_oiuv0")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qoax1"]
+atlas = ExtResource("2_oiuv0")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jojw8"]
+animations = [{
+"frames": [{
+"duration": 10.0,
+"texture": SubResource("AtlasTexture_oiuv0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qoax1")
+}],
+"loop": true,
+"name": &"default",
+"speed": 6.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1bbsf"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_oiuv0"]
+radius = 15.033297
+
+[node name="Faith" instance=ExtResource("1_1bbsf")]
+script = ExtResource("2_qoax1")
+
+[node name="AnimatedSprite2D" parent="." index="0"]
+sprite_frames = SubResource("SpriteFrames_jojw8")
+frame_progress = 0.46292725
+
+[node name="CollisionShape2D" parent="." index="1"]
+position = Vector2(4, 4)
+shape = SubResource("RectangleShape2D_1bbsf")
+
+[node name="CollisionShape2D" parent="InteractArea" index="0"]
+position = Vector2(3, 18)
+shape = SubResource("CircleShape2D_oiuv0")
+
+[node name="Prompt" parent="." index="3"]
+offset_left = -18.0
+offset_top = -48.0
+offset_right = 26.0
+offset_bottom = -25.0

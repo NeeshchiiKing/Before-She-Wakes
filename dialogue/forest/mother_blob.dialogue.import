@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://x0ajk3q3fmas"
+path="res://.godot/imported/mother_blob.dialogue-7434ac6003f8f40374ad183a1f2b84c9.tres"
+
+[deps]
+
+source_file="res://dialogue/forest/mother_blob.dialogue"
+dest_files=["res://.godot/imported/mother_blob.dialogue-7434ac6003f8f40374ad183a1f2b84c9.tres"]
+
+[params]
+
+defaults=true

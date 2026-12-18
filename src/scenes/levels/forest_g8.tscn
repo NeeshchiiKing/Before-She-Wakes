@@ -1,6 +1,6 @@
 [gd_scene load_steps=7 format=3 uid="uid://c1bndb0ubyj61"]
 
-[ext_resource type="Script" uid="uid://6pcblee86g4v" path="res://world_level.gd" id="1_em3gp"]
+[ext_resource type="Script" path="res://world_level.gd" id="1_em3gp"]
 [ext_resource type="PackedScene" uid="uid://daud4mdxxst8s" path="res://src/scenes/systems/player_spawn.tscn" id="2_b85o2"]
 [ext_resource type="PackedScene" uid="uid://chgy8s6ntggq1" path="res://src/scenes/levels/level_transition.tscn" id="2_f12f0"]
 [ext_resource type="PackedScene" uid="uid://xlnt288qv7ow" path="res://src/scenes/systems/player_camera.tscn" id="3_5xp5i"]
@@ -19,6 +19,7 @@ grid_pos = Vector2i(6, 7)
 [node name="PlayerSpawn" parent="Player" instance=ExtResource("2_b85o2")]
 position = Vector2(114, 615)
 entry_id = &"west edge"
+facing = Vector2(1, 0)
 
 [node name="PlayerCamera" parent="Player" instance=ExtResource("3_5xp5i")]
 enabled = true
@@ -38,7 +39,7 @@ y_sort_enabled = true
 [node name="LevelTransition" parent="Transitions" instance=ExtResource("2_f12f0")]
 position = Vector2(20, 617)
 destination_level_uid = "uid://c7ta2yrs1skiv"
-destination_entry = &"north"
+destination_entry = &"east"
 
 [node name="CollisionShape2D" parent="Transitions/LevelTransition" index="0"]
 shape = SubResource("RectangleShape2D_v3dlt")

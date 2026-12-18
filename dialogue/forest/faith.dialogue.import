@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://d0c428iqfppms"
+path="res://.godot/imported/faith.dialogue-4596cbb4b9396bda3ac776957c592260.tres"
+
+[deps]
+
+source_file="res://dialogue/forest/faith.dialogue"
+dest_files=["res://.godot/imported/faith.dialogue-4596cbb4b9396bda3ac776957c592260.tres"]
+
+[params]
+
+defaults=true

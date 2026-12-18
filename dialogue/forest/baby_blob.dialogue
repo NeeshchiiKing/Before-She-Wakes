@@ -1,0 +1,12 @@
+~ start
+if Story.is_set("mother_blob_dead")
+	A tiny blob, shivering alone in the brambles.
+	It squeaks at every sound,[wait=0.4] waiting for someone who isn't coming back.
+	=> END
+A tiny blob is stuck in the brambles, squeaking.[wait=0.3] It leaves a little trail of slime behind it.
+- Pick it up.
+	if take_baby()
+		You scoop up the baby blob. It's sticky,[wait=0.3] and very, very happy about it.
+	=> END
+- Leave it.
+	=> END

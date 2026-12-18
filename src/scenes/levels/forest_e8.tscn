@@ -1,6 +1,6 @@
-[gd_scene load_steps=12 format=3 uid="uid://c632axesx88a4"]
+[gd_scene load_steps=16 format=3 uid="uid://c632axesx88a4"]
 
-[ext_resource type="Script" uid="uid://6pcblee86g4v" path="res://world_level.gd" id="1_mcghg"]
+[ext_resource type="Script" path="res://world_level.gd" id="1_mcghg"]
 [ext_resource type="PackedScene" uid="uid://daud4mdxxst8s" path="res://src/scenes/systems/player_spawn.tscn" id="2_4lgy3"]
 [ext_resource type="PackedScene" uid="uid://c0etdxlpy7n5n" path="res://src/scenes/enemies/crow_enemy.tscn" id="2_hctkl"]
 [ext_resource type="PackedScene" uid="uid://chgy8s6ntggq1" path="res://src/scenes/levels/level_transition.tscn" id="2_r0sxc"]
@@ -10,6 +10,10 @@
 [ext_resource type="Texture2D" uid="uid://18exx2idainq" path="res://assets/art/world/background/Vert_Mid_Open_Tree_Border.png" id="6_osn4i"]
 [ext_resource type="Texture2D" uid="uid://dh074wcn0l4n8" path="res://assets/art/world/background/Vert_Top_Open_Tree_Border.png" id="7_gbxvc"]
 [ext_resource type="Texture2D" uid="uid://co0d4nkvtl2jk" path="res://assets/art/world/background/Hori_Mid_Open_Tree_Border.png" id="8_0qwbe"]
+[ext_resource type="PackedScene" uid="uid://c2j830kiyi5a5" path="res://src/scenes/enemies/mother_blob.tscn" id="11_ukpcq"]
+[ext_resource type="PackedScene" uid="uid://ct2or0341w6wu" path="res://src/scenes/enemies/baby_blob.tscn" id="12_6dm32"]
+[ext_resource type="PackedScene" uid="uid://csvv8m3ec7whg" path="res://src/scenes/npc/forest/faith.tscn" id="13_yhlgk"]
+[ext_resource type="Resource" uid="uid://d0c428iqfppms" path="res://dialogue/forest/faith.dialogue" id="14_teihc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_r0sxc"]
 size = Vector2(40, 158)
@@ -24,6 +28,7 @@ grid_pos = Vector2i(4, 7)
 [node name="PlayerSpawn" parent="Player" instance=ExtResource("2_4lgy3")]
 position = Vector2(1199, 643)
 entry_id = &"east edge"
+facing = Vector2(0, 0)
 
 [node name="PlayerCamera" parent="Player" instance=ExtResource("3_osn4i")]
 enabled = true
@@ -72,5 +77,15 @@ destination_entry = &"west"
 [node name="CollisionShape2D" parent="Transitions/LevelTransition" index="0"]
 position = Vector2(3, -9)
 shape = SubResource("RectangleShape2D_r0sxc")
+
+[node name="MotherBlob" parent="." instance=ExtResource("11_ukpcq")]
+position = Vector2(895, 188)
+
+[node name="Baby Blob" parent="." instance=ExtResource("12_6dm32")]
+position = Vector2(174, 515)
+
+[node name="Faith" parent="." instance=ExtResource("13_yhlgk")]
+position = Vector2(221, 139)
+dialogue = ExtResource("14_teihc")
 
 [editable path="Transitions/LevelTransition"]

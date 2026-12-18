@@ -1,0 +1,57 @@
+~ start
+if Story.is_set("baby_blob_returned")
+	=> happy
+elif is_carrying_baby()
+	=> reunion
+elif Story.is_set("blob_understood")
+	=> understood
+The blob trembles and lets out a soft, wet squeak.
+It stretches toward you, then turns toward the trees.
+Something is bothering her
+=> try
+
+~ try
+- Watch her movements  (Perception 2)
+	if understand_with("perception", 2)
+		=> understood
+	She hops in circles. You can't make sense of it.[wait=0.3] (Needs Perception 2)
+	=> try
+- Sense her feelings  (Wisdom 2)
+	if understand_with("wisdom", 2)
+		=> understood
+	You feel... something. Damp, mostly.[wait=0.3] (Needs Wisdom 2)
+	=> try
+- Are you looking for your little one? [if Story.is_set("faith_blob_hint")]
+	if understand_from_hint()
+		=> understood
+	=> END
+- Leave her be.
+	=> END
+
+~ understood
+The blob hops in a tight circle, then stretches herself tall.
+Her eyes turn north, toward the brambles.
+
+She flattens herself against the ground, then suddenly springs upward, flailing her little body.
+A few frightened squeaks escape her.
+
+You follow her gaze. Crows.
+
+[color=#E8C66A]Her baby is somewhere north of here. Something has frightened it, and she can't reach it.[/color]
+
+The mother blob looks back at you.[wait=0.4]
+She gives a small, pleading wobble.
+=> END
+
+~ reunion
+You set the baby blob down.[wait=0.4] It squeaks once.
+The mother blob [shake rate=15 level=4]wobbles[/shake] so hard she nearly tips over, then swallows the baby whole in a sticky hug.
+...[wait=0.4]It pops back out a second later, perfectly fine.
+She nudges something toward you with her side.[wait=0.3] You got {{reward_text()}}.
+if return_baby()
+	=> END
+=> END
+
+~ happy
+The mother blob bounces in place.[wait=0.3] Her baby bounces right beside her, a little off the beat.
+=> END
