@@ -14,7 +14,7 @@ metadata/_custom_type_script = "uid://bxnkvhbhkvkej"
 
 [resource]
 script = ExtResource("2_8av7f")
-grid_pos = Vector2i(4, 7)
+grid_pos = Vector2i(3, 5)
 region_name = "Forest"
 enemies = Array[ExtResource("1_nnwab")]([SubResource("Resource_pqatu")])
 npcs = null

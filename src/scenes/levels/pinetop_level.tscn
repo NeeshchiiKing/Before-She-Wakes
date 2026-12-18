@@ -1565,7 +1565,7 @@ y_sort_enabled = true
 position = Vector2(2, 4)
 script = ExtResource("1_4lyj1")
 kira_dialogue = ExtResource("26_r8erc")
-grid_pos = Vector2i(5, 7)
+grid_pos = Vector2i(4, 5)
 inn_bed = NodePath("LevelObjects/Inn/RestStations/Bed")
 metadata/_edit_group_ = true
 

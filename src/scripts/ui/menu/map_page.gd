@@ -1,5 +1,5 @@
 extends MenuPage
-## Map tab: the 12x12 world. Squares you haven't visited stay blank (fog of war).
+## Map tab: the 9x9 world. Squares you haven't visited stay blank (fog of war).
 ## Hover or click a visited square to see its name plus the monsters (areas) or NPCs (towns) in it.
 
 const CELL_SIZE : Vector2 = Vector2(14, 14)

@@ -21,7 +21,7 @@ size = Vector2(40, 158)
 [node name="ForestE8" type="Node2D"]
 y_sort_enabled = true
 script = ExtResource("1_mcghg")
-grid_pos = Vector2i(4, 7)
+grid_pos = Vector2i(3, 5)
 
 [node name="Player" type="Node2D" parent="."]
 
