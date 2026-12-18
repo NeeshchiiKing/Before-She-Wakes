@@ -1,7 +1,7 @@
 [gd_scene load_steps=18 format=3 uid="uid://ct2or0341w6wu"]
 
 [ext_resource type="PackedScene" uid="uid://c77uusy8yhabd" path="res://src/scenes/npc/pinetop/npc_base.tscn" id="1_rrsi6"]
-[ext_resource type="Script" uid="uid://dx2o54p2lyl11" path="res://baby_blob.gd" id="2_of1fx"]
+[ext_resource type="Script" uid="uid://cb0va5j0tlemv" path="res://src/scripts/gameplay/enemies/baby_blob.gd" id="2_of1fx"]
 [ext_resource type="Resource" uid="uid://d2l0myrqpgw8g" path="res://dialogue/forest/baby_blob.dialogue" id="3_of1fx"]
 [ext_resource type="Texture2D" uid="uid://b8spfv7bsp6is" path="res://assets/art/characters/enemies/Baby_Slime.png" id="4_oqym0"]
 

@@ -1,11 +1,11 @@
 extends Node
-## The 12x12 world map. Loads every RegionDefinition and remembers which squares you've visited.
+## The 9x9 world map. Loads every RegionDefinition and remembers which squares you've visited.
 ## Visited flags live in GameState (like quests), so saving the flags saves the fog of war.
 
 signal changed
 
 const REGION_DIR : String = "res://src/data/regions/"
-const GRID_SIZE : int = 12
+const GRID_SIZE : int = 9
 const NO_SQUARE : Vector2i = Vector2i(-1, -1)
 
 var current_pos : Vector2i = NO_SQUARE

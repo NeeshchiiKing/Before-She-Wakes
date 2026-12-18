@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://c1bndb0ubyj61"]
+[gd_scene load_steps=9 format=3 uid="uid://c1bndb0ubyj61"]
 
 [ext_resource type="Script" path="res://world_level.gd" id="1_em3gp"]
 [ext_resource type="PackedScene" uid="uid://daud4mdxxst8s" path="res://src/scenes/systems/player_spawn.tscn" id="2_b85o2"]
@@ -9,10 +9,16 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_v3dlt"]
 size = Vector2(32, 165)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_exitN"]
+size = Vector2(148, 39)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_exitS"]
+size = Vector2(148, 39)
+
 [node name="ForestG8" type="Node2D"]
 y_sort_enabled = true
 script = ExtResource("1_em3gp")
-grid_pos = Vector2i(6, 7)
+grid_pos = Vector2i(5, 5)
 
 [node name="Player" type="Node2D" parent="."]
 
@@ -44,4 +50,32 @@ destination_entry = &"east"
 [node name="CollisionShape2D" parent="Transitions/LevelTransition" index="0"]
 shape = SubResource("RectangleShape2D_v3dlt")
 
+[node name="SpawnN" parent="Player" instance=ExtResource("2_b85o2")]
+position = Vector2(640, 104)
+entry_id = &"north edge"
+facing = Vector2(0, 1)
+
+[node name="SpawnS" parent="Player" instance=ExtResource("2_b85o2")]
+position = Vector2(640, 1176)
+entry_id = &"south edge"
+facing = Vector2(0, -1)
+
+[node name="ExitN" parent="Transitions" instance=ExtResource("2_f12f0")]
+position = Vector2(640, 20)
+destination_level_uid = "uid://abd22j7cbbhou"
+destination_entry = &"south edge"
+
+[node name="CollisionShape2D" parent="Transitions/ExitN" index="0"]
+shape = SubResource("RectangleShape2D_exitN")
+
+[node name="ExitS" parent="Transitions" instance=ExtResource("2_f12f0")]
+position = Vector2(640, 1260)
+destination_level_uid = "uid://b0s36vfwcnhda"
+destination_entry = &"north edge"
+
+[node name="CollisionShape2D" parent="Transitions/ExitS" index="0"]
+shape = SubResource("RectangleShape2D_exitS")
+
 [editable path="Transitions/LevelTransition"]
+[editable path="Transitions/ExitN"]
+[editable path="Transitions/ExitS"]

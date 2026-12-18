@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://c632axesx88a4"]
+[gd_scene load_steps=18 format=3 uid="uid://c632axesx88a4"]
 
 [ext_resource type="Script" path="res://world_level.gd" id="1_mcghg"]
 [ext_resource type="PackedScene" uid="uid://daud4mdxxst8s" path="res://src/scenes/systems/player_spawn.tscn" id="2_4lgy3"]
@@ -18,10 +18,16 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_r0sxc"]
 size = Vector2(40, 158)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_exitN"]
+size = Vector2(148, 39)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_exitW"]
+size = Vector2(39, 148)
+
 [node name="ForestE8" type="Node2D"]
 y_sort_enabled = true
 script = ExtResource("1_mcghg")
-grid_pos = Vector2i(4, 7)
+grid_pos = Vector2i(3, 5)
 
 [node name="Player" type="Node2D" parent="."]
 
@@ -88,4 +94,32 @@ position = Vector2(174, 515)
 position = Vector2(221, 139)
 dialogue = ExtResource("14_teihc")
 
+[node name="SpawnN" parent="Player" instance=ExtResource("2_4lgy3")]
+position = Vector2(640, 104)
+entry_id = &"north edge"
+facing = Vector2(0, 1)
+
+[node name="SpawnW" parent="Player" instance=ExtResource("2_4lgy3")]
+position = Vector2(104, 640)
+entry_id = &"west edge"
+facing = Vector2(1, 0)
+
+[node name="ExitN" parent="Transitions" instance=ExtResource("2_r0sxc")]
+position = Vector2(640, 20)
+destination_level_uid = "uid://decawphfsf1rt"
+destination_entry = &"south edge"
+
+[node name="CollisionShape2D" parent="Transitions/ExitN" index="0"]
+shape = SubResource("RectangleShape2D_exitN")
+
+[node name="ExitW" parent="Transitions" instance=ExtResource("2_r0sxc")]
+position = Vector2(20, 640)
+destination_level_uid = "uid://dgr2xpmn861mo"
+destination_entry = &"east edge"
+
+[node name="CollisionShape2D" parent="Transitions/ExitW" index="0"]
+shape = SubResource("RectangleShape2D_exitW")
+
 [editable path="Transitions/LevelTransition"]
+[editable path="Transitions/ExitN"]
+[editable path="Transitions/ExitW"]

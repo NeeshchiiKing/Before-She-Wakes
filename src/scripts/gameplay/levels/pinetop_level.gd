@@ -24,7 +24,7 @@ func on_level_entered(player : Player) -> void:
 	if kira_dialogue:
 		Story.say(kira_dialogue, "wake")
 func _init() -> void:
-	grid_pos = Vector2i(5, 7) # F8
+	grid_pos = Vector2i(4, 5) # E6
 	
 # Provides a player spawn location
 func get_default_player_spawn() -> Vector2:
