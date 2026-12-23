@@ -6,12 +6,12 @@
 
 [resource]
 script = ExtResource("1_6l1ag")
-tier_names = Array[String](["Fireball", "Greater Fireball"])
-tier_descriptions = Array[String](["Hurls a ball of fire", "A Bigger, Even HOTTER BALL OF FIRE!"])
-tier_requirements = Array[int]([0, 5])
+tier_names = Array[String](["Fireball", "Flame Burst", "Inferno"])
+tier_descriptions = Array[String](["Hurls a ball of fire", "A bigger, hotter ball of fire", "A raging inferno"])
+tier_requirements = Array[int]([0, 5, 8])
 icon = ExtResource("1_hg4ly")
 projectile_scene = ExtResource("2_ah6lo")
-tier_damage = Array[int]([2, 4])
+tier_damage = Array[int]([2, 4, 7])
 projectile_speed = 100.0
 projectile_range = 200.0
 cast_cost = 1

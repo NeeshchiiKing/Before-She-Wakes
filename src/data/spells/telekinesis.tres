@@ -4,10 +4,10 @@
 
 [resource]
 script = ExtResource("1_ab")
-tier_names = Array[String](["Telekinesis", "Greater Telekinesis"])
-tier_descriptions = Array[String](["Move levers, locks and objects from a distance", "Move levers, locks and objects from a distance"])
+tier_names = Array[String](["Telekinesis", "Mind Grapple", "Mastermind"])
+tier_descriptions = Array[String](["Move levers, locks and objects with your mind", "Move levers, locks and objects with your mind", "Move levers, locks and objects with your mind"])
 upgrade_attribute = &"wisdom"
-tier_requirements = Array[int]([0, 5])
+tier_requirements = Array[int]([0, 5, 8])
 cast_cost = 1
 cost_resource = &"intelligence"
 metadata/_custom_type_script = "uid://bs7a3w4m8jdm2"

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="AbilityDefinition" load_steps=2 format=3 uid="uid://aibwbyqnhbevl"]
+
+[ext_resource type="Script" uid="uid://bs7a3w4m8jdm2" path="res://src/scripts/core/resources/abilities/ability_definition.gd" id="1_ab"]
+
+[resource]
+script = ExtResource("1_ab")
+tier_names = Array[String](["Shatter", "Quake", "Earthsplit"])
+tier_descriptions = Array[String](["Cracks and breaks rock", "Cracks and breaks rock", "Cracks and breaks rock"])
+upgrade_attribute = &"wisdom"
+tier_requirements = Array[int]([0, 5, 8])
+cast_cost = 1
+cost_resource = &"intelligence"
+metadata/_custom_type_script = "uid://bs7a3w4m8jdm2"

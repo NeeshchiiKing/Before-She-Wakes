@@ -6,8 +6,8 @@
 [ext_resource type="PackedScene" uid="uid://chgy8s6ntggq1" path="res://src/scenes/levels/level_transition.tscn" id="4_lt"]
 [ext_resource type="PackedScene" uid="uid://dmgraqelucfwy" path="res://src/scenes/environment/obstacle.tscn" id="5_ob"]
 [ext_resource type="Script" uid="uid://bdcis46s0tbbq" path="res://src/scripts/core/resources/obstacles/obstacle_solution.gd" id="6_sol"]
-[ext_resource type="Resource" uid="uid://a8nhbyfyxp75u" path="res://src/data/obstacles/tool_pickaxe_t1_break_through.tres" id="sol_S0"]
-[ext_resource type="Resource" uid="uid://d75g3e8717pt2" path="res://src/data/obstacles/tool_crowbar_t2_pry_a_loose_block.tres" id="sol_S1"]
+[ext_resource type="Resource" uid="uid://8nhbyfyxp75u" path="res://src/data/obstacles/tool_pickaxe_t1_break_through.tres" id="sol_S0"]
+[ext_resource type="Resource" uid="uid://dqlidcyh0t3b" path="res://src/data/obstacles/tool_crowbar_t2_pry_a_loose_block.tres" id="sol_S1"]
 
 [sub_resource type="RectangleShape2D" id="wall_N0"]
 size = Vector2(624, 64)
