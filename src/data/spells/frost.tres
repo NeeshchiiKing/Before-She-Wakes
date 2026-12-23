@@ -4,10 +4,10 @@
 
 [resource]
 script = ExtResource("1_ab")
-tier_names = Array[String](["Frost", "Greater Frost"])
-tier_descriptions = Array[String](["Freezes water and cracks stone", "Freezes water and cracks stone"])
+tier_names = Array[String](["Frost", "Freeze", "Glacier"])
+tier_descriptions = Array[String](["Freezes water so you can cross it", "Freezes water so you can cross it", "Freezes water so you can cross it"])
 upgrade_attribute = &"wisdom"
-tier_requirements = Array[int]([0, 5])
+tier_requirements = Array[int]([0, 5, 8])
 cast_cost = 1
 cost_resource = &"intelligence"
 metadata/_custom_type_script = "uid://bs7a3w4m8jdm2"

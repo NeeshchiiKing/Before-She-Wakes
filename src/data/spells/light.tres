@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_u5sht")
-tier_names = Array[String](["Light", "Sunlight"])
-tier_descriptions = Array[String](["Lights the area around you, Lights the entire cave"])
-tier_requirements = Array[int]([0, 6])
+tier_names = Array[String](["Light", "Radiance", "Sunlight"])
+tier_descriptions = Array[String](["Lights the area around you", "Lights a whole room", "Lights the entire cave"])
+tier_requirements = Array[int]([0, 6, 9])
 metadata/_custom_type_script = "uid://bs7a3w4m8jdm2"

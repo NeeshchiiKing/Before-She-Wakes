@@ -4,10 +4,10 @@
 
 [resource]
 script = ExtResource("1_ab")
-tier_names = Array[String](["Hover", "Greater Hover"])
-tier_descriptions = Array[String](["Float across gaps and short drops", "Float across gaps and short drops"])
+tier_names = Array[String](["Levitate", "Float", "Flight"])
+tier_descriptions = Array[String](["Rise above gaps, cliffs and short drops", "Rise above gaps, cliffs and short drops", "Rise above gaps, cliffs and short drops"])
 upgrade_attribute = &"wisdom"
-tier_requirements = Array[int]([0, 5])
+tier_requirements = Array[int]([0, 5, 8])
 cast_cost = 1
-cost_resource = &"dexterity"
+cost_resource = &"intelligence"
 metadata/_custom_type_script = "uid://bs7a3w4m8jdm2"
