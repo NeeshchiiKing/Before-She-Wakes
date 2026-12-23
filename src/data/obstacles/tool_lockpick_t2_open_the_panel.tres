@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="ObstacleSolution" load_steps=3 format=3 uid="uid://d6hpasdv8uf2w"]
+[gd_resource type="Resource" script_class="ObstacleSolution" load_steps=3 format=3 uid="uid://b2toqgnonkb5"]
 
 [ext_resource type="Script" uid="uid://bdcis46s0tbbq" path="res://src/scripts/core/resources/obstacles/obstacle_solution.gd" id="1_sol"]
 [ext_resource type="Resource" uid="uid://cfcx8eqvh1o76" path="res://src/data/abilities/lockpick.tres" id="2_ab"]

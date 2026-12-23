@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="AbilityDefinition" load_steps=2 format=3 uid="uid://a81c61t1bv123"]
+[gd_resource type="Resource" script_class="AbilityDefinition" load_steps=2 format=3 uid="uid://81c61t1bv123"]
 
 [ext_resource type="Script" uid="uid://bs7a3w4m8jdm2" path="res://src/scripts/core/resources/abilities/ability_definition.gd" id="1_ab"]
 
