@@ -99,7 +99,7 @@ metadata/_custom_type_script = "uid://71gqms0btw5g"
 
 [sub_resource type="Resource" id="Resource_sm61a"]
 script = ExtResource("7_8tvdu")
-starting_abilities = Array[ExtResource("6_7vxwc")]([ExtResource("9_sm61a"), ExtResource("10_0il57")])
+starting_abilities = Array[ExtResource("6_7vxwc")]([ExtResource("10_0il57")])
 metadata/_custom_type_script = "uid://71gqms0btw5g"
 
 [sub_resource type="Resource" id="Resource_ef3mv"]

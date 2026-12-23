@@ -1,12 +1,20 @@
-[gd_scene load_steps=15 format=3 uid="uid://dhs3tjo0a3eru"]
+[gd_scene load_steps=24 format=3 uid="uid://dhs3tjo0a3eru"]
 
 [ext_resource type="Script" path="res://world_level.gd" id="1_wl"]
 [ext_resource type="PackedScene" uid="uid://daud4mdxxst8s" path="res://src/scenes/systems/player_spawn.tscn" id="2_sp"]
 [ext_resource type="PackedScene" uid="uid://xlnt288qv7ow" path="res://src/scenes/systems/player_camera.tscn" id="3_cam"]
 [ext_resource type="PackedScene" uid="uid://chgy8s6ntggq1" path="res://src/scenes/levels/level_transition.tscn" id="4_lt"]
+[ext_resource type="PackedScene" uid="uid://dmgraqelucfwy" path="res://src/scenes/environment/obstacle.tscn" id="5_ob"]
+[ext_resource type="Script" uid="uid://bdcis46s0tbbq" path="res://src/scripts/core/resources/obstacles/obstacle_solution.gd" id="6_sol"]
+[ext_resource type="Resource" uid="uid://bav3o4gs7fy4g" path="res://src/data/obstacles/tool_crowbar_t1_pry_it_open.tres" id="sol_N0"]
+[ext_resource type="Resource" uid="uid://blop4pe56h53q" path="res://src/data/obstacles/spell_shock_t1_blast_it_open.tres" id="sol_N1"]
+[ext_resource type="Resource" uid="uid://d6hpasdv8uf2w" path="res://src/data/obstacles/tool_lockpick_t2_open_the_panel.tres" id="sol_N2"]
 
-[sub_resource type="RectangleShape2D" id="wall_N"]
-size = Vector2(1408, 64)
+[sub_resource type="RectangleShape2D" id="wall_N0"]
+size = Vector2(624, 64)
+
+[sub_resource type="RectangleShape2D" id="wall_N1"]
+size = Vector2(624, 64)
 
 [sub_resource type="RectangleShape2D" id="wall_S0"]
 size = Vector2(624, 64)
@@ -26,6 +34,9 @@ size = Vector2(64, 624)
 [sub_resource type="RectangleShape2D" id="wall_W1"]
 size = Vector2(64, 624)
 
+[sub_resource type="RectangleShape2D" id="exit_N"]
+size = Vector2(148, 39)
+
 [sub_resource type="RectangleShape2D" id="exit_S"]
 size = Vector2(148, 39)
 
@@ -34,6 +45,12 @@ size = Vector2(39, 148)
 
 [sub_resource type="RectangleShape2D" id="exit_W"]
 size = Vector2(39, 148)
+
+[sub_resource type="RectangleShape2D" id="blk_N"]
+size = Vector2(160, 32)
+
+[sub_resource type="RectangleShape2D" id="int_N"]
+size = Vector2(240, 110)
 
 [node name="SquareF4" type="Node2D"]
 y_sort_enabled = true
@@ -44,6 +61,11 @@ grid_pos = Vector2i(5, 3)
 
 [node name="PlayerSpawn" parent="Player" instance=ExtResource("2_sp")]
 position = Vector2(640, 640)
+
+[node name="SpawnN" parent="Player" instance=ExtResource("2_sp")]
+position = Vector2(640, 104)
+entry_id = &"north edge"
+facing = Vector2(0, 1)
 
 [node name="SpawnS" parent="Player" instance=ExtResource("2_sp")]
 position = Vector2(640, 1176)
@@ -79,23 +101,22 @@ text = "F4\nForest"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="BreakWallN" type="ColorRect" parent="Background"]
-offset_left = 0.0
-offset_top = 0.0
-offset_right = 1280.0
-offset_bottom = 16.0
-color = Color(0.86, 0.05, 0.05, 1)
-
 [node name="LevelObjects" type="Node2D" parent="."]
 y_sort_enabled = true
 
 [node name="Walls" type="Node2D" parent="."]
 
-[node name="WallN" type="StaticBody2D" parent="Walls"]
-position = Vector2(640, -32)
+[node name="WallN0" type="StaticBody2D" parent="Walls"]
+position = Vector2(248.0, -32)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallN"]
-shape = SubResource("wall_N")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallN0"]
+shape = SubResource("wall_N0")
+
+[node name="WallN1" type="StaticBody2D" parent="Walls"]
+position = Vector2(1032.0, -32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallN1"]
+shape = SubResource("wall_N1")
 
 [node name="WallS0" type="StaticBody2D" parent="Walls"]
 position = Vector2(248.0, 1312)
@@ -135,6 +156,14 @@ shape = SubResource("wall_W1")
 
 [node name="Transitions" type="Node2D" parent="."]
 
+[node name="ExitN" parent="Transitions" instance=ExtResource("4_lt")]
+position = Vector2(640, 20)
+destination_level_uid = "uid://c3qjh6wkfetas"
+destination_entry = &"south edge"
+
+[node name="CollisionShape2D" parent="Transitions/ExitN" index="0"]
+shape = SubResource("exit_N")
+
 [node name="ExitS" parent="Transitions" instance=ExtResource("4_lt")]
 position = Vector2(640, 1260)
 destination_level_uid = "uid://abd22j7cbbhou"
@@ -159,6 +188,38 @@ destination_entry = &"east edge"
 [node name="CollisionShape2D" parent="Transitions/ExitW" index="0"]
 shape = SubResource("exit_W")
 
+[node name="Obstacles" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="ObstacleN" parent="Obstacles" instance=ExtResource("5_ob")]
+position = Vector2(640, 60)
+title = "Metal Wall"
+solutions = Array[ExtResource("6_sol")]([ExtResource("sol_N0"), ExtResource("sol_N1"), ExtResource("sol_N2")])
+solved_flag = &"wall_vault_shack"
+hide_when_solved = true
+
+[node name="ColorRect" type="ColorRect" parent="Obstacles/ObstacleN/Visual"]
+offset_left = -80.0
+offset_top = -16.0
+offset_right = 80.0
+offset_bottom = 16.0
+color = Color(0.5, 0.55, 0.6, 1)
+
+[node name="CollisionShape2D" parent="Obstacles/ObstacleN/Blocker" index="0"]
+shape = SubResource("blk_N")
+
+[node name="CollisionShape2D" parent="Obstacles/ObstacleN/InteractArea" index="0"]
+shape = SubResource("int_N")
+
+[node name="PromptLabel" parent="Obstacles/ObstacleN" index="3"]
+offset_left = -60.0
+offset_top = -44.0
+offset_right = 60.0
+offset_bottom = -21.0
+horizontal_alignment = 1
+
+[editable path="Transitions/ExitN"]
 [editable path="Transitions/ExitS"]
 [editable path="Transitions/ExitE"]
 [editable path="Transitions/ExitW"]
+[editable path="Obstacles/ObstacleN"]
