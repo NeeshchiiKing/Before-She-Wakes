@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="AbilityDefinition" load_steps=2 format=3 uid="uid://bu8rcvmiyw04m"]
+
+[ext_resource type="Script" uid="uid://bs7a3w4m8jdm2" path="res://src/scripts/core/resources/abilities/ability_definition.gd" id="1_ab"]
+
+[resource]
+script = ExtResource("1_ab")
+tier_names = Array[String](["Hatchet", "Steel Hatchet"])
+tier_descriptions = Array[String](["Chops wood, thorns and vines", "Chops wood, thorns and vines"])
+upgrade_attribute = &"stamina"
+tier_requirements = Array[int]([0, 4])
+metadata/_custom_type_script = "uid://bs7a3w4m8jdm2"

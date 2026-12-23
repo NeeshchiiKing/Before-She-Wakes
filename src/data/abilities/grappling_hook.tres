@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="AbilityDefinition" load_steps=2 format=3 uid="uid://dwb5qwwjme6br"]
+
+[ext_resource type="Script" uid="uid://bs7a3w4m8jdm2" path="res://src/scripts/core/resources/abilities/ability_definition.gd" id="1_ab"]
+
+[resource]
+script = ExtResource("1_ab")
+tier_names = Array[String](["Grappling Hook", "Steel Grapple"])
+tier_descriptions = Array[String](["Swings across chasms and climbs ledges", "Swings across chasms and climbs ledges"])
+upgrade_attribute = &"reflexes"
+tier_requirements = Array[int]([0, 4])
+metadata/_custom_type_script = "uid://bs7a3w4m8jdm2"

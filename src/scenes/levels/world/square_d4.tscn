@@ -1,9 +1,16 @@
-[gd_scene load_steps=15 format=3 uid="uid://aonb604eda21k"]
+[gd_scene load_steps=28 format=3 uid="uid://aonb604eda21k"]
 
 [ext_resource type="Script" path="res://world_level.gd" id="1_wl"]
 [ext_resource type="PackedScene" uid="uid://daud4mdxxst8s" path="res://src/scenes/systems/player_spawn.tscn" id="2_sp"]
 [ext_resource type="PackedScene" uid="uid://xlnt288qv7ow" path="res://src/scenes/systems/player_camera.tscn" id="3_cam"]
 [ext_resource type="PackedScene" uid="uid://chgy8s6ntggq1" path="res://src/scenes/levels/level_transition.tscn" id="4_lt"]
+[ext_resource type="PackedScene" uid="uid://dmgraqelucfwy" path="res://src/scenes/environment/obstacle.tscn" id="5_ob"]
+[ext_resource type="Script" uid="uid://bdcis46s0tbbq" path="res://src/scripts/core/resources/obstacles/obstacle_solution.gd" id="6_sol"]
+[ext_resource type="Resource" uid="uid://a8nhbyfyxp75u" path="res://src/data/obstacles/tool_pickaxe_t1_break_through.tres" id="sol_N0"]
+[ext_resource type="Resource" uid="uid://d75g3e8717pt2" path="res://src/data/obstacles/tool_crowbar_t2_pry_a_loose_block.tres" id="sol_N1"]
+[ext_resource type="Resource" uid="uid://cn37hrpa886g2" path="res://src/data/obstacles/tool_hatchet_t2_chop_through.tres" id="sol_W0"]
+[ext_resource type="Resource" uid="uid://cf0ei7lq82vdy" path="res://src/data/obstacles/spell_fireball_t2_burn_it_down.tres" id="sol_W1"]
+[ext_resource type="Resource" uid="uid://cfkd5r6mpw5qi" path="res://src/data/obstacles/tool_crowbar_t1_pry_the_planks.tres" id="sol_W2"]
 
 [sub_resource type="RectangleShape2D" id="wall_N0"]
 size = Vector2(624, 64)
@@ -23,8 +30,11 @@ size = Vector2(64, 624)
 [sub_resource type="RectangleShape2D" id="wall_E1"]
 size = Vector2(64, 624)
 
-[sub_resource type="RectangleShape2D" id="wall_W"]
-size = Vector2(64, 1408)
+[sub_resource type="RectangleShape2D" id="wall_W0"]
+size = Vector2(64, 624)
+
+[sub_resource type="RectangleShape2D" id="wall_W1"]
+size = Vector2(64, 624)
 
 [sub_resource type="RectangleShape2D" id="exit_N"]
 size = Vector2(148, 39)
@@ -34,6 +44,21 @@ size = Vector2(148, 39)
 
 [sub_resource type="RectangleShape2D" id="exit_E"]
 size = Vector2(39, 148)
+
+[sub_resource type="RectangleShape2D" id="exit_W"]
+size = Vector2(39, 148)
+
+[sub_resource type="RectangleShape2D" id="blk_N"]
+size = Vector2(160, 32)
+
+[sub_resource type="RectangleShape2D" id="int_N"]
+size = Vector2(240, 110)
+
+[sub_resource type="RectangleShape2D" id="blk_W"]
+size = Vector2(32, 160)
+
+[sub_resource type="RectangleShape2D" id="int_W"]
+size = Vector2(110, 240)
 
 [node name="SquareD4" type="Node2D"]
 y_sort_enabled = true
@@ -60,6 +85,11 @@ position = Vector2(1176, 640)
 entry_id = &"east edge"
 facing = Vector2(-1, 0)
 
+[node name="SpawnW" parent="Player" instance=ExtResource("2_sp")]
+position = Vector2(104, 640)
+entry_id = &"west edge"
+facing = Vector2(1, 0)
+
 [node name="PlayerCamera" parent="Player" instance=ExtResource("3_cam")]
 enabled = true
 
@@ -78,13 +108,6 @@ theme_override_font_sizes/font_size = 72
 text = "D4\nGraveyard"
 horizontal_alignment = 1
 vertical_alignment = 1
-
-[node name="BreakWallW" type="ColorRect" parent="Background"]
-offset_left = 0.0
-offset_top = 0.0
-offset_right = 16.0
-offset_bottom = 1280.0
-color = Color(0.86, 0.05, 0.05, 1)
 
 [node name="LevelObjects" type="Node2D" parent="."]
 y_sort_enabled = true
@@ -127,11 +150,17 @@ position = Vector2(1312, 1032.0)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallE1"]
 shape = SubResource("wall_E1")
 
-[node name="WallW" type="StaticBody2D" parent="Walls"]
-position = Vector2(-32, 640)
+[node name="WallW0" type="StaticBody2D" parent="Walls"]
+position = Vector2(-32, 248.0)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallW"]
-shape = SubResource("wall_W")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallW0"]
+shape = SubResource("wall_W0")
+
+[node name="WallW1" type="StaticBody2D" parent="Walls"]
+position = Vector2(-32, 1032.0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallW1"]
+shape = SubResource("wall_W1")
 
 [node name="Transitions" type="Node2D" parent="."]
 
@@ -159,6 +188,74 @@ destination_entry = &"west edge"
 [node name="CollisionShape2D" parent="Transitions/ExitE" index="0"]
 shape = SubResource("exit_E")
 
+[node name="ExitW" parent="Transitions" instance=ExtResource("4_lt")]
+position = Vector2(20, 640)
+destination_level_uid = "uid://aa1ymlh30rv36"
+destination_entry = &"east edge"
+
+[node name="CollisionShape2D" parent="Transitions/ExitW" index="0"]
+shape = SubResource("exit_W")
+
+[node name="Obstacles" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="ObstacleN" parent="Obstacles" instance=ExtResource("5_ob")]
+position = Vector2(640, 60)
+title = "Cracked Wall"
+solutions = Array[ExtResource("6_sol")]([ExtResource("sol_N0"), ExtResource("sol_N1")])
+solved_flag = &"wall_graveyard_north"
+hide_when_solved = true
+
+[node name="ColorRect" type="ColorRect" parent="Obstacles/ObstacleN/Visual"]
+offset_left = -80.0
+offset_top = -16.0
+offset_right = 80.0
+offset_bottom = 16.0
+color = Color(0.38, 0.36, 0.34, 1)
+
+[node name="CollisionShape2D" parent="Obstacles/ObstacleN/Blocker" index="0"]
+shape = SubResource("blk_N")
+
+[node name="CollisionShape2D" parent="Obstacles/ObstacleN/InteractArea" index="0"]
+shape = SubResource("int_N")
+
+[node name="PromptLabel" parent="Obstacles/ObstacleN" index="3"]
+offset_left = -60.0
+offset_top = -44.0
+offset_right = 60.0
+offset_bottom = -21.0
+horizontal_alignment = 1
+
+[node name="ObstacleW" parent="Obstacles" instance=ExtResource("5_ob")]
+position = Vector2(60, 640)
+title = "Wooden Wall"
+solutions = Array[ExtResource("6_sol")]([ExtResource("sol_W0"), ExtResource("sol_W1"), ExtResource("sol_W2")])
+solved_flag = &"wall_hatchery_graveyard"
+hide_when_solved = true
+
+[node name="ColorRect" type="ColorRect" parent="Obstacles/ObstacleW/Visual"]
+offset_left = -16.0
+offset_top = -80.0
+offset_right = 16.0
+offset_bottom = 80.0
+color = Color(0.45, 0.3, 0.15, 1)
+
+[node name="CollisionShape2D" parent="Obstacles/ObstacleW/Blocker" index="0"]
+shape = SubResource("blk_W")
+
+[node name="CollisionShape2D" parent="Obstacles/ObstacleW/InteractArea" index="0"]
+shape = SubResource("int_W")
+
+[node name="PromptLabel" parent="Obstacles/ObstacleW" index="3"]
+offset_left = -60.0
+offset_top = -44.0
+offset_right = 60.0
+offset_bottom = -21.0
+horizontal_alignment = 1
+
 [editable path="Transitions/ExitN"]
 [editable path="Transitions/ExitS"]
 [editable path="Transitions/ExitE"]
+[editable path="Transitions/ExitW"]
+[editable path="Obstacles/ObstacleN"]
+[editable path="Obstacles/ObstacleW"]

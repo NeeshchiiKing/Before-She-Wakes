@@ -1,9 +1,13 @@
-[gd_scene load_steps=17 format=3 uid="uid://ai0ds2arme383"]
+[gd_scene load_steps=23 format=3 uid="uid://ai0ds2arme383"]
 
 [ext_resource type="Script" path="res://world_level.gd" id="1_wl"]
 [ext_resource type="PackedScene" uid="uid://daud4mdxxst8s" path="res://src/scenes/systems/player_spawn.tscn" id="2_sp"]
 [ext_resource type="PackedScene" uid="uid://xlnt288qv7ow" path="res://src/scenes/systems/player_camera.tscn" id="3_cam"]
 [ext_resource type="PackedScene" uid="uid://chgy8s6ntggq1" path="res://src/scenes/levels/level_transition.tscn" id="4_lt"]
+[ext_resource type="PackedScene" uid="uid://dmgraqelucfwy" path="res://src/scenes/environment/obstacle.tscn" id="5_ob"]
+[ext_resource type="Script" uid="uid://bdcis46s0tbbq" path="res://src/scripts/core/resources/obstacles/obstacle_solution.gd" id="6_sol"]
+[ext_resource type="Resource" uid="uid://a8nhbyfyxp75u" path="res://src/data/obstacles/tool_pickaxe_t1_break_through.tres" id="sol_S0"]
+[ext_resource type="Resource" uid="uid://d75g3e8717pt2" path="res://src/data/obstacles/tool_crowbar_t2_pry_a_loose_block.tres" id="sol_S1"]
 
 [sub_resource type="RectangleShape2D" id="wall_N0"]
 size = Vector2(624, 64)
@@ -40,6 +44,12 @@ size = Vector2(39, 148)
 
 [sub_resource type="RectangleShape2D" id="exit_W"]
 size = Vector2(39, 148)
+
+[sub_resource type="RectangleShape2D" id="blk_S"]
+size = Vector2(160, 32)
+
+[sub_resource type="RectangleShape2D" id="int_S"]
+size = Vector2(240, 110)
 
 [node name="SquareD3" type="Node2D"]
 y_sort_enabled = true
@@ -177,7 +187,38 @@ destination_entry = &"east edge"
 [node name="CollisionShape2D" parent="Transitions/ExitW" index="0"]
 shape = SubResource("exit_W")
 
+[node name="Obstacles" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="ObstacleS" parent="Obstacles" instance=ExtResource("5_ob")]
+position = Vector2(640, 1220)
+title = "Cracked Wall"
+solutions = Array[ExtResource("6_sol")]([ExtResource("sol_S0"), ExtResource("sol_S1")])
+solved_flag = &"wall_graveyard_north"
+hide_when_solved = true
+
+[node name="ColorRect" type="ColorRect" parent="Obstacles/ObstacleS/Visual"]
+offset_left = -80.0
+offset_top = -16.0
+offset_right = 80.0
+offset_bottom = 16.0
+color = Color(0.38, 0.36, 0.34, 1)
+
+[node name="CollisionShape2D" parent="Obstacles/ObstacleS/Blocker" index="0"]
+shape = SubResource("blk_S")
+
+[node name="CollisionShape2D" parent="Obstacles/ObstacleS/InteractArea" index="0"]
+shape = SubResource("int_S")
+
+[node name="PromptLabel" parent="Obstacles/ObstacleS" index="3"]
+offset_left = -60.0
+offset_top = -44.0
+offset_right = 60.0
+offset_bottom = -21.0
+horizontal_alignment = 1
+
 [editable path="Transitions/ExitN"]
 [editable path="Transitions/ExitS"]
 [editable path="Transitions/ExitE"]
 [editable path="Transitions/ExitW"]
+[editable path="Obstacles/ObstacleS"]

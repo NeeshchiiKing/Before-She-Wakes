@@ -29,9 +29,11 @@ var _animator : Node = null
 func _ready() -> void:
 	prompt.hide()
 	_animator = _find_animator(visual)
-	if solved_flag != &"" and Story.is_set(solved_flag):
-		_apply_solved()
-		return
+	if solved_flag != &"":
+		if Story.is_set(solved_flag):
+			_apply_solved()
+			return
+		Story.flag_set.connect(_on_story_flag_set) # opens live, e.g. when a boss falls or guards leave
 	if solutions.is_empty():
 		push_warning("%s: add at least one Solution in the Inspector" % name)
 	elif solutions.size() > 4:
@@ -52,6 +54,10 @@ func _on_body_entered(body: Node2D) -> void:
 		prompt.text = "E: %s" % title
 		prompt.show()
 
+func _on_story_flag_set(flag: StringName) -> void:
+	if flag == solved_flag and not _is_solved:
+		_apply_solved()
+
 func _on_body_exited(body: Node2D) -> void:
 	if body == _player:
 		_player = null
@@ -67,28 +73,55 @@ func option_text(index: int) -> String:
 	if not has_solution(index):
 		return ""
 	var s := solutions[index]
+	if s.kind != ObstacleSolution.Kind.ATTRIBUTE and s.ability != null:
+		return "%s  (%s)" % [s.action_name, s.ability.name_at(s.min_tier)]
 	return "%s  (%s %d)" % [s.action_name, s.attribute.capitalize(), s.level]
 
+## Does the player have what this way needs? (Spell cost is paid in try_solve.)
 func can_use(index: int) -> bool:
-	if not has_solution(index):
+	if not has_solution(index) or _player == null:
 		return false
 	var s := solutions[index]
-	return _player != null and _player.attributes.get(s.attribute) >= s.level
+	match s.kind:
+		ObstacleSolution.Kind.TOOL:
+			return s.ability != null and _player.tools.tier_of(s.ability) >= s.min_tier
+		ObstacleSolution.Kind.SPELL:
+			return s.ability != null and _player.spells.tier_of(s.ability) >= s.min_tier
+		_:
+			return _player.attributes.get(s.attribute) >= s.level
 
 ## Returns true when it worked, so the choice box can close
 func try_solve(index: int) -> bool:
 	if not can_use(index):
 		return false
-	_solve(solutions[index])
+	var s := solutions[index]
+	if s.kind == ObstacleSolution.Kind.SPELL:
+		if not _player.stats.try_spend(s.ability.cost_resource, s.ability.cast_cost):
+			return false
+	_solve(s)
 	return true
 
 func fail_text(index: int) -> String:
 	if not has_solution(index):
 		return ""
 	var s := solutions[index]
-	if s.fail_text != "":
+	if s.fail_text != "" and not _has_ability_but_cant_pay(s):
 		return s.fail_text
+	match s.kind:
+		ObstacleSolution.Kind.TOOL:
+			if s.ability != null:
+				return "You need a %s." % s.ability.name_at(s.min_tier)
+		ObstacleSolution.Kind.SPELL:
+			if s.ability != null:
+				if _has_ability_but_cant_pay(s):
+					return "Not enough %s." % String(s.ability.cost_resource).capitalize()
+				return "You can't cast %s yet." % s.ability.name_at(s.min_tier)
 	return "Needs %s %d." % [s.attribute.capitalize(), s.level]
+
+## A spell the player knows well enough, but can't afford right now
+func _has_ability_but_cant_pay(s: ObstacleSolution) -> bool:
+	return s.kind == ObstacleSolution.Kind.SPELL and can_use(solutions.find(s)) and _player != null \
+		and _player.stats.get(s.ability.cost_resource) < s.ability.cast_cost
 
 # --- Internals ---
 

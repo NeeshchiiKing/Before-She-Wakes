@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ObstacleSolution" load_steps=3 format=3 uid="uid://d75g3e8717pt2"]
+
+[ext_resource type="Script" uid="uid://bdcis46s0tbbq" path="res://src/scripts/core/resources/obstacles/obstacle_solution.gd" id="1_sol"]
+[ext_resource type="Resource" uid="uid://b5t2almb31g2j" path="res://src/data/abilities/crowbar.tres" id="2_ab"]
+
+[resource]
+script = ExtResource("1_sol")
+action_name = "Pry a loose block"
+kind = 1
+ability = ExtResource("2_ab")
+min_tier = 2
+metadata/_custom_type_script = "uid://bdcis46s0tbbq"

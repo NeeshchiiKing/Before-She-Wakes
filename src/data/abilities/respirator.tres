@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="AbilityDefinition" load_steps=2 format=3 uid="uid://btwk4jbohhusc"]
+
+[ext_resource type="Script" uid="uid://bs7a3w4m8jdm2" path="res://src/scripts/core/resources/abilities/ability_definition.gd" id="1_ab"]
+
+[resource]
+script = ExtResource("1_ab")
+tier_names = Array[String](["Respirator", "Filter Respirator"])
+tier_descriptions = Array[String](["Lets you breathe through gas and fog", "Lets you breathe through gas and fog"])
+upgrade_attribute = &"endurance"
+tier_requirements = Array[int]([0, 4])
+metadata/_custom_type_script = "uid://bs7a3w4m8jdm2"

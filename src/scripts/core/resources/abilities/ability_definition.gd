@@ -20,8 +20,10 @@ class_name AbilityDefinition extends Resource
 @export var projectile_speed : float = 200.0
 @export var projectile_range : float = 160.0
 @export var cooldown : float = 0.8 ## Seconds between casts
-## Intelligence spent per cast (spells only)
+## Amount spent per cast (spells only)
 @export var cast_cost : int = 0
+## Which Resource the cast cost comes out of: intelligence for most spells, dexterity for Hover, charisma for Charm
+@export var cost_resource : StringName = &"intelligence"
 
 func max_tier() -> int:
 	return tier_names.size()
