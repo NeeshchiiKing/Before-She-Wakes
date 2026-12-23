@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="AbilityDefinition" load_steps=2 format=3 uid="uid://a81c61t1bv123"]
+
+[ext_resource type="Script" uid="uid://bs7a3w4m8jdm2" path="res://src/scripts/core/resources/abilities/ability_definition.gd" id="1_ab"]
+
+[resource]
+script = ExtResource("1_ab")
+tier_names = Array[String](["Dispel", "Unbind", "Nullify"])
+tier_descriptions = Array[String](["Weakens, loosens and finally erases magic seals", "Weakens, loosens and finally erases magic seals", "Weakens, loosens and finally erases magic seals"])
+upgrade_attribute = &"wisdom"
+tier_requirements = Array[int]([0, 4, 7])
+cast_cost = 1
+cost_resource = &"charisma"
+metadata/_custom_type_script = "uid://bs7a3w4m8jdm2"

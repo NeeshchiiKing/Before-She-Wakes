@@ -8,7 +8,7 @@
 [ext_resource type="Script" uid="uid://bdcis46s0tbbq" path="res://src/scripts/core/resources/obstacles/obstacle_solution.gd" id="6_sol"]
 [ext_resource type="Resource" uid="uid://bav3o4gs7fy4g" path="res://src/data/obstacles/tool_crowbar_t1_pry_it_open.tres" id="sol_N0"]
 [ext_resource type="Resource" uid="uid://blop4pe56h53q" path="res://src/data/obstacles/spell_shock_t1_blast_it_open.tres" id="sol_N1"]
-[ext_resource type="Resource" uid="uid://d6hpasdv8uf2w" path="res://src/data/obstacles/tool_lockpick_t2_open_the_panel.tres" id="sol_N2"]
+[ext_resource type="Resource" uid="uid://b2toqgnonkb5" path="res://src/data/obstacles/tool_lockpick_t2_open_the_panel.tres" id="sol_N2"]
 
 [sub_resource type="RectangleShape2D" id="wall_N0"]
 size = Vector2(624, 64)
